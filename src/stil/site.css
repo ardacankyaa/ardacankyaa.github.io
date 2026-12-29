@@ -97,7 +97,7 @@ figcaption{font-size:clamp(.9375rem,1.05cqw,1.125rem);line-height:1.45;color:var
 .iki-yan h3 span{color:var(--ck-ikincil)}
 .garson{padding:0 3cqw 0 var(--kenar);display:grid;grid-template-rows:auto 1fr;gap:clamp(20px,2.4cqw,44px)}
 .kasa{position:relative;z-index:1;padding:0 var(--kenar) 0 3cqw}
-/* Garsonun telefonu. Gölgeler hazır görseldir (araclar/golge.mjs): canlı gölge ilk çizilişte kaydırmayı takıyordu. */
+/* Garsonun telefonu. Gölgeler hazır görseldir: canlı gölge ilk çizilişte kaydırmayı takıyordu. */
 .garson{isolation:isolate}
 .cihaz::before{content:"";position:absolute;z-index:-1;inset:30% -2.6cqw -5cqw;border:6cqw solid #0000;border-image:url(../gorsel/golge-tas.webp) 100 fill/6cqw stretch;pointer-events:none}
 .cihaz{align-self:center;margin-bottom:3cqw;justify-self:center;width:clamp(258px,19cqw,380px);display:flex;flex-direction:column;padding:clamp(20px,1.7cqw,32px) clamp(16px,1.4cqw,26px) clamp(16px,1.4cqw,26px);border:clamp(7px,.62cqw,12px) solid #12181f;border-radius:clamp(32px,3cqw,56px);background:#fff;position:relative;font-size:clamp(1rem,1.15cqw,1.4rem)}
