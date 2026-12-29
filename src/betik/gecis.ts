@@ -57,7 +57,9 @@ const kaydet = () => { yerler = tasinan.map((o) => o.getBoundingClientRect()); }
 addEventListener('resize', () => {
   const simdi = duzen();
   if (simdi !== onceki && yerler.length && hareketli()) tasinan.forEach((o, i) => {
-    const a = yerler[i], b = o.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+    const a = yerler[i], b = o.getBoundingClientRect(), dy = a.top - b.top;
+    // Pencere daralınca öğe eski yerinden değil sağ kenardan yola çıkar; yoksa sayfa bir an yana taşar
+    const dx = Math.min(a.left - b.left, Math.max(0, document.documentElement.clientWidth - Math.max(b.right, o.lastElementChild?.getBoundingClientRect().right ?? 0)));
     if (b.bottom < 0 || b.top > innerHeight || Math.hypot(dx, dy) < 12) return;
     o.animate([{ translate: `${dx}px ${dy}px` }, { translate: '0 0' }], { duration: 560, easing: 'cubic-bezier(.23,1,.32,1)' });
   });

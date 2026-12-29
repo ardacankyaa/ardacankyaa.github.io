@@ -24,7 +24,7 @@ tr:
     - sorun: { baslik: Yanlış sipariş, metin: Müşteri telefonundan yanlışlıkla sipariş gönderebilir. }
       karar: { baslik: Sipariş garsonu bekler, metin: QR siparişi ancak garson onayından sonra mutfağa iletilir. }
     - sorun: { baslik: Değişen tutar, metin: Kasiyer hesabı alırken masaya yeni sipariş eklenebilir. }
-      karar: { baslik: Eski tutar kaydedilmez, metin: 'TEPSY kaydı reddeder, tutarı yeniler ve nedenini söyler.' }
+      karar: { baslik: Eski tutar kaydedilmez, metin: 'TEPSY kaydı reddeder, tutarı yeniler ve nedenini söyler. Kasiyer eski tutarı aldıysa onu özel ödeme olarak kaydeder.' }
     - sorun: { baslik: Kayıt kaybı, metin: İade yapılırken asıl ödemenin kaydı silinebilir. }
       karar: { baslik: İade ayrı yazılır, metin: 'Gerekçesiyle ayrı bir kayıt olur, yalnızca yönetici girebilir.' }
   rol: 'TEPSY iki soruyla başladı: Bir sipariş neden unutulur, hesabı bölüştürmek neden bu kadar uzun sürer? İhtiyaçları, iş akışını ve ekranları ben belirledim. Kodu yapay zekâ araçlarıyla yazdırdım, sonucu değerlendirip eksikleri yeniden yaptırdım. Kasadaki tutarla güncel hesabı karşılaştıran kontrol 1.1.4 sürümünde eklendi.'
@@ -37,7 +37,7 @@ en:
     - sorun: { baslik: Mistaken order, metin: A guest can send an order by mistake from their phone. }
       karar: { baslik: The order waits for a waiter, metin: A QR order reaches the kitchen only after a waiter approves it. }
     - sorun: { baslik: Changed amount, metin: A new order can be added while the cashier is taking payment. }
-      karar: { baslik: The old amount is not recorded, metin: 'TEPSY refuses the record, refreshes the amount and explains why.' }
+      karar: { baslik: The old amount is not recorded, metin: 'TEPSY refuses the record, refreshes the amount and explains why. If the cashier has already taken the old amount, it goes in as a custom payment.' }
     - sorun: { baslik: Lost record, metin: A refund could erase the original payment record. }
       karar: { baslik: Refunds are recorded separately, metin: 'Each refund needs a reason, and only an administrator can enter it.' }
   rol: 'TEPSY started with two questions: why does an order get forgotten, and why does splitting a bill take so long? I set the requirements, the workflow and the screens. I had the code written with AI coding tools, reviewed the result and requested corrections. The check that compares the amount at the till with the current bill was added in version 1.1.4.'

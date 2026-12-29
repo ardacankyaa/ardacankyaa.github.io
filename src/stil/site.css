@@ -49,6 +49,8 @@ a.dugme{white-space:normal;max-width:100%}
 .yol{display:inline-flex;align-items:center;gap:.4em;min-height:44px;color:var(--ck-yazi)!important;text-decoration-thickness:1px}
 .ok{flex:none;width:1em;height:1em;fill:none!important;stroke:currentColor;stroke-width:1.9;transition:transform .15s ease}
 a:is(:hover,:focus-visible)>.ok{transform:translate(2px,-2px)}
+.asagi>.ok{transform:rotate(135deg)}
+a.asagi:is(:hover,:focus-visible)>.ok{transform:translateY(3px) rotate(135deg)}
 .yollar{display:flex;flex-wrap:wrap;gap:0 2.2em}
 
 .hareket{display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:0;border:0;background:none;color:var(--ck-yazi);font:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;cursor:pointer}
@@ -340,6 +342,7 @@ html[data-hareket=acik] .rimvo[data-esit] .topuz{animation:yokla 1s ease-in-out 
 .vitrin h1 span{display:inline-block}
 .vitrin .uzun{font-size:clamp(2rem,3.4cqw,4.5rem);line-height:1.08}
 .tanim{margin-top:clamp(16px,1.6cqw,32px);font-size:clamp(1.1875rem,1.55cqw,2rem);line-height:1.42;text-wrap:pretty}
+.vitrin .asagi{margin-top:clamp(8px,.8cqw,16px);font-size:clamp(1.0625rem,1.3cqw,1.625rem);font-weight:600}
 .baglar{display:flex;flex-direction:column;align-items:flex-start;margin-top:clamp(14px,1.4cqw,28px);font-size:clamp(1rem,1.2cqw,1.5rem)}
 .rolum{margin-top:clamp(18px,1.9cqw,38px);padding-top:clamp(12px,1.2cqw,24px);border-top:1px solid color-mix(in srgb,var(--ck-metin-koyu-zemin) 34%,#0000)}
 .vitrin .rolum h2{font-size:clamp(1.25rem,1.6cqw,2rem)}
@@ -421,7 +424,7 @@ html[data-hareket=az] .onizleme>div{transition:none}
 .yok :is(h1,h2){font-size:clamp(2.125rem,5cqw,4.5rem)!important}
 .yok .dugme{margin-top:24px}
 
-@media(scripting:none){.deneme .dugme,.surgu{display:none!important}}
+@media(scripting:none){.deneme .dugme,.surgu,.asagi{display:none!important}}
 
 @media(max-width:680px){
  :root{--kenar:20px;--kal:3px;--bosluk:56px}

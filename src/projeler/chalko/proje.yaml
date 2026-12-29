@@ -18,7 +18,7 @@ ekranlar:
     en: The CHALKO website, with the real output of a check on a sample project in front.
 tr:
   cumle: Yapay zekânın yazdığı kodu ve değiştirdiği testi denetler.
-  tanim: Yapay zekâ kodlama aracı “bitti” dediğinde projenin kontrollerini çalıştıran, bulduğu sorunu aynı araca geri gönderen kalite kontrol aracı.
+  tanim: Yapay zekâ kodlama aracı “bitti” dediğinde kodu ve testleri denetler. Sorun bulursa düzeltmesi için araca geri gönderir.
   kararlar:
     - sorun: { baslik: Kontrol edilmeyen iş, metin: Araç işi bitirdiğini söyler ama projenin kontrollerini çalıştırmamış olabilir. }
       karar: { baslik: Durmadan önce kontrol, metin: 'CHALKO testleri, derlemeyi ve varsa ekranları kendisi çalıştırır. Takılan ne varsa araca geri gider.' }
@@ -31,7 +31,7 @@ tr:
   sinir: CHALKO ölçer, işin doğru olduğunu kanıtlamaz. Testin okuduğu bir veri dosyasında ya da hazırlık fonksiyonunda yapılan değişikliği görmez.
 en:
   cumle: Checks the code an AI tool wrote and the tests it changed.
-  tanim: A quality check that runs a project’s own checks when an AI coding tool says it is done, and sends the problems back to the same tool.
+  tanim: When an AI coding tool says it is done, CHALKO checks the code and the tests. Any problem goes back to the tool to be fixed.
   kararlar:
     - sorun: { baslik: Unchecked work, metin: The tool says it is done but may not have run the project’s checks. }
       karar: { baslik: A check before stopping, metin: 'CHALKO runs the tests, the build and any screens itself. Whatever fails goes back to the tool.' }

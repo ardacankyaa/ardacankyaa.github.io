@@ -73,6 +73,7 @@ html[data-hareket=acik][data-acilis] .vitrin{
  & .anlat>*:not(h1){animation:sokul .75s .35s var(--cikis) backwards}
  & .anlat>:nth-child(3){animation-delay:.45s}
  & .anlat>:nth-child(4){animation-delay:.55s}
+ & .anlat>:nth-child(5){animation-delay:.65s}
  & .urun>:first-child{animation:sokul 1.1s .25s var(--cikis) backwards}
  & .urun .telefon img{animation:sokul .9s .7s var(--cikis) backwards}
 }

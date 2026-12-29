@@ -38,6 +38,7 @@ const ortak = `view-transition-name:is-${proje.id}`;
     <div class="anlat">
       <h1 class:list={{ uzun: p.ad.length > 12 }}><span style={`view-transition-name:ad-${proje.id}`}>{p.ad}</span></h1>
       <p class="tanim">{t.tanim}</p>
+      {p.deneme && <a class="yol asagi" href={`#${p.deneme}`}>{m[p.deneme].git} <Ok /></a>}
       <div class="rolum"><h2>{y.rol}</h2><p>{t.rol}</p></div>
       <ul class="baglar">{p.baglantilar.map((b) => <li><a class="yol" href={b.adres}>{b[dil]} <Ok /></a></li>)}</ul>
     </div>

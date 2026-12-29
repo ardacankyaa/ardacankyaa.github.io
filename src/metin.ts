@@ -21,6 +21,7 @@ const tr = {
   demo: 'Demo verisiyle canlandırma',
   tepsy: {
     baslik: 'Ödeme anında hesap değişirse?',
+    git: 'Kasada deneyin',
     bolge: 'Bahçe',
     masa: 'Masa B-1',
     toplam: 'Toplam',
@@ -45,7 +46,7 @@ const tr = {
     durum: [
       ['Masa B-1 hesabı istedi.', 'Kasada 170,00 ₺ yazıyor.'],
       ['Kasa bunu henüz görmedi.', 'Şimdi kasiyer olun ve 170,00 ₺’yi kaydetmeyi deneyin.'],
-      ['Ödeme kaydedilmedi.', 'Aradaki 65,00 ₺, garsonun eklediği Espresso. TEPSY tutarı yeniledi, şimdi doğru hesabı kaydedin.'],
+      ['Ödeme kaydedilmedi.', 'Garson Espresso ekledi, hesap 235,00 ₺ oldu. Kaydetmeden önce aldığınız tutarı kontrol edin.'],
       ['235,00 ₺ kaydedildi.', 'Kontrol olmasaydı siz 170,00 ₺ alırken 235,00 ₺ ödenmiş yazılacaktı.'],
       ['170,00 ₺ kaydedildi.', 'Hesap değişmemişti, kasadaki tutar doğruydu. Baştan alın, bu kez önce Espresso ekleyin.'],
     ],
@@ -100,6 +101,7 @@ const tr = {
   },
   chalko: {
     baslik: 'Kod bitti. Peki ya testler?',
+    git: 'Hatayı bulun',
     durum: [
       ['Yapay zekâ “bitti” dedi.', 'Sepet toplamına indirim ekledi, test de geçiyor.'],
       ['Kod bozulmuş. Test de ona uydurulmuş.', 'Araç adedi hesaptan çıkarmış, sonra testin beklediği sonucu 20 ₺’den 4 ₺’ye çevirmiş.'],
@@ -114,6 +116,7 @@ const tr = {
   },
   rimvo: {
     baslik: 'İki parça nasıl birleşir?',
+    git: 'İki parçayı karıştırın',
     durum: {
       bos: ['İki parçanın hızı farklı.', 'After hours dakikada 118, Open circuit 124 vuruş. Birlikte çalınca vuruşları kayar.'],
       kaymis: ['Vuruşlar birbirini tutmuyor.', 'Aşağıdaki çizgiye aynı anda gelmeleri gerekiyor.'],
@@ -168,6 +171,7 @@ const en: Metin = {
   demo: 'Re-enactment with demo data',
   tepsy: {
     baslik: 'What if the bill changes as you pay?',
+    git: 'Try it at the till',
     bolge: 'Garden',
     masa: 'Table B-1',
     toplam: 'Total',
@@ -192,7 +196,7 @@ const en: Metin = {
     durum: [
       ['Table B-1 asked for the bill.', 'The till shows 170.00 ₺.'],
       ['The till has not seen it yet.', 'Now be the cashier and try to record 170.00 ₺.'],
-      ['Payment not recorded.', 'The 65.00 ₺ gap is the espresso. TEPSY updated the amount. Now record the right bill.'],
+      ['Payment not recorded.', 'The espresso brought the bill to 235.00 ₺. Check how much you were paid before you record it.'],
       ['235.00 ₺ recorded.', 'Without the check, 235.00 ₺ would have been marked as paid while you took 170.00 ₺.'],
       ['170.00 ₺ recorded.', 'The bill had not changed, so the amount at the till was right. Start again and add the espresso first.'],
     ],
@@ -247,6 +251,7 @@ const en: Metin = {
   },
   chalko: {
     baslik: 'The code is done. What about the tests?',
+    git: 'Find the mistake',
     durum: [
       ['The AI tool says it is done.', 'It added a discount to the cart total, and the test passes too.'],
       ['The code broke. The test was changed to match.', 'The tool dropped the quantity from the sum, then changed the expected result from 20 ₺ to 4 ₺.'],
@@ -261,6 +266,7 @@ const en: Metin = {
   },
   rimvo: {
     baslik: 'How do two tracks become one?',
+    git: 'Mix two tracks',
     durum: {
       bos: ['Two tracks, two speeds.', 'After hours runs at 118 beats a minute, Open circuit at 124. Played together, they drift apart.'],
       kaymis: ['The beats do not match.', 'They should reach the line below at the same moment.'],
