@@ -1,0 +1,27 @@
+---
+/** Bütün projeler ana sayfadayken oraya yönlenir, fazlası olunca tam dizin olur. */
+import Sayfa from './Sayfa.astro';
+import Tavan from './Tavan.astro';
+import ProjeListesi from './ProjeListesi.astro';
+import Iletisim from './Iletisim.astro';
+import { projeleriAl } from '../veri';
+import { kisi, type Dil } from '../ayar';
+import { metinler } from '../metin';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const m = metinler[dil];
+const { hepsi, tam } = await projeleriAl(), hedef = `${m.kok}#${m.capa.projeler}`, es = metinler[m.obur.dil].projeKoku;
+---
+{tam ? (
+  <Sayfa dil={dil} baslik={`${m.tumProjeler} | ${kisi.ad}`} aciklama={m.aciklama} es={es}>
+    <a class="atla" href="#icerik">{m.atla}</a>
+    <header><Tavan dil={dil} es={es} dizin /></header>
+    <main id="icerik" tabindex="-1" class="dizin">
+      <h1 data-gel="baslik">{m.tumProjeler}</h1>
+      <ProjeListesi dil={dil} projeler={hepsi} />
+    </main>
+    <Iletisim dil={dil} />
+  </Sayfa>
+) : (
+  <html lang={dil}><head><meta charset="utf-8"><title>{m.menu.projeler}</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content={`0;url=${hedef}`}></head><body><a href={hedef}>{m.menu.projeler}</a></body></html>
+)}

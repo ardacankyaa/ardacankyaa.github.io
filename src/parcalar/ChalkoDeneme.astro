@@ -1,0 +1,59 @@
+---
+import { Image, Picture } from 'astro:assets';
+import tas from '../gorsel/sahne/chalko.webp';
+import tus from '../gorsel/sahne/chalko-tus.webp';
+import bosTus from '../gorsel/sahne/chalko-tus-bos.webp';
+import Ok from './Ok.astro';
+import govde from '../gorsel/sahne/chalko-govde.webp';
+import ic from '../gorsel/sahne/chalko-ic.webp';
+import Durum from './Durum.astro';
+import { asamalar, vurgu } from './chalko-ciktisi';
+import { metinler } from '../metin';
+import type { Dil } from '../ayar';
+interface Props { dil: Dil }
+const t = metinler[Astro.props.dil].chalko;
+const isaret = { '+': 'art', '-': 'eks', ' ': '' } as const;
+---
+<section class="deneme chalko ck-acik" id="chalko" data-d="0" data-metin={JSON.stringify({ durum: t.durum, dugme: t.dugme })} aria-labelledby="deneme-baslik">
+  <div class="anlat">
+    <h2 id="deneme-baslik" data-gel="baslik">{t.baslik}</h2>
+    <p class="beklenen" aria-hidden="true">
+      <span>{t.carpim}</span>
+      <b class="d0">{t.gecti} <svg class="tik" viewBox="0 0 24 24"><path pathLength="1" d="M4.5 12.8l5 5L19.5 6.8" /></svg></b>
+      <b class="d1">20 ₺ <Ok /> <u>4 ₺</u></b>
+      <b class="d2">20 ₺ <svg class="tik" viewBox="0 0 24 24"><path pathLength="1" d="M4.5 12.8l5 5L19.5 6.8" /></svg></b>
+    </p>
+    <Durum metin={t.durum[0]} />
+    <button class="dugme" type="button">{t.dugme[0]}</button>
+  </div>
+  <div class="sahne" data-gel="sagdan" aria-hidden="true">
+    <Picture src={tas} formats={['avif', 'webp']} widths={[640, 960, 1448]} sizes="(max-width:680px) 112vw, 54vw" alt="" loading="lazy" />
+    <span class="isik"></span>
+    <Image class="ic" src={ic} alt="" loading="lazy" />
+    <Image class="govde" src={govde} alt="" loading="lazy" />
+    <Image class="kapak" src={bosTus} alt="" loading="lazy" />
+    <Image class="kapak isaretli" src={tus} alt="" loading="lazy" />
+  </div>
+  <div class="ekran" data-gel="yukari">
+    <div>
+      <h3>{t.kod}</h3>
+      {asamalar.map((a, i) => (
+        <div data-asama={i} hidden={i !== 0}>
+          {a.kod.map(([dosya, satirlar]) => (
+            <figure><figcaption>{dosya}</figcaption><pre>{satirlar.map(([i, s]) => <span class={isaret[i]}>{i} {s}{'\n'}</span>)}</pre></figure>
+          ))}
+        </div>
+      ))}
+    </div>
+    <div>
+      <h3>{t.cikti}</h3>
+      {asamalar.map((a, i) => (
+        <pre class="cikti" data-asama={i} hidden={i !== 0}>{a.cikti.map((s) => <span class={vurgu(s)}>{s}{'\n'}</span>)}</pre>
+      ))}
+      <p class="kaynak">{t.kaynak}</p>
+    </div>
+  </div>
+</section>
+<script>
+  import '../betik/chalko';
+</script>

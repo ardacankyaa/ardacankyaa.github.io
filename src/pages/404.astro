@@ -1,0 +1,11 @@
+---
+import Sayfa from '../parcalar/Sayfa.astro';
+import { metinler } from '../metin';
+const { tr, en } = metinler;
+---
+<Sayfa dil="tr" baslik={`${tr.yok.baslik} | Arda Çankaya`} aciklama={tr.yok.metin} gizle>
+  <main class="yok ck-koyu">
+    <div><h1>{tr.yok.baslik}</h1><p>{tr.yok.metin}</p><p><a class="dugme" href="/">{tr.yok.don}</a></p></div>
+    <div lang="en"><h2>{en.yok.baslik}</h2><p>{en.yok.metin}</p><p><a class="dugme" href="/en/">{en.yok.don}</a></p></div>
+  </main>
+</Sayfa>

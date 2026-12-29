@@ -1,0 +1,54 @@
+/* Çankaya tasarım sistemi. Yazı tipleri ../../2-yazi-tipi klasöründen gelir; klasörü taşırsan iki url satırını değiştir.
+   Zemin: ck ya da ck-acik açık, ck-koyu koyu. Her biri tek başına yeter ve birbirinin içinde kullanılabilir.
+   Sayfaya ya da bölüme lang yaz (tr, en). Başlıkta i, İ ve I dile göre büyür. */
+@font-face{font-family:Cankaya;src:url('./Cankaya.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Cankaya Veri';src:url('./ibm-plex-mono-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+
+:root{
+  --ck-gece: #0B1B2D;
+  --ck-tas: #F4F0E7;
+  --ck-kobalt: #2B6BE6;
+  --ck-gece-derin: #07121F;
+  --ck-gece-yuzey: #14283E;
+  --ck-gece-katman: #203750;
+  --ck-tas-yuzey: #FAF8F3;
+  --ck-tas-katman: #E8E3D9;
+  --ck-baglanti-acik-zemin: #1D54B9;
+  --ck-baglanti-koyu-zemin: #82ABFF;
+  --ck-metin-acik-zemin: #4A5768;
+  --ck-metin-koyu-zemin: #A9B4C1;
+  --ck-ayrac-acik-zemin: #C9CBCB;
+  --ck-ayrac-koyu-zemin: #2C3F55;
+
+  /* Metin her cihazın kendi yazısıdır: Windows'ta Segoe UI, macOS ve iOS'ta San Francisco, Android'de Roboto */
+  --ck-metin:'Segoe UI',system-ui,Roboto,'Helvetica Neue',Arial,sans-serif;
+  --ck-baslik:Cankaya,var(--ck-metin);
+  --ck-veri:'Cankaya Veri',ui-monospace,Menlo,Consolas,monospace;
+  --ck-eksen:45%;
+}
+
+.ck,.ck-acik{color-scheme:light;--ck-zemin:var(--ck-tas);--ck-yazi:var(--ck-gece);--ck-ikincil:var(--ck-metin-acik-zemin);--ck-link:var(--ck-baglanti-acik-zemin);--ck-ince:var(--ck-ayrac-acik-zemin)}
+.ck-koyu{color-scheme:dark;--ck-zemin:var(--ck-gece);--ck-yazi:var(--ck-tas);--ck-ikincil:var(--ck-metin-koyu-zemin);--ck-link:var(--ck-baglanti-koyu-zemin);--ck-ince:var(--ck-ayrac-koyu-zemin)}
+.ck,.ck-acik,.ck-koyu{background:var(--ck-zemin);color:var(--ck-yazi);font:clamp(1.0625rem,1.4vw,1.125rem)/1.56 var(--ck-metin);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+:is(.ck,.ck-acik,.ck-koyu) :is(h1,h2,h3),.ck-baslik{font-family:var(--ck-baslik);font-weight:400;font-synthesis:none;font-kerning:normal;line-height:1.2;text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word}
+:is(.ck,.ck-acik,.ck-koyu) h1{font-size:clamp(2.625rem,6vw,5rem)}
+:is(.ck,.ck-acik,.ck-koyu) h2{font-size:clamp(2.125rem,4vw,3.5rem)}
+:is(.ck,.ck-acik,.ck-koyu) h3{font-size:clamp(1.75rem,3vw,2.25rem)}
+:is(.ck,.ck-acik,.ck-koyu) a{color:var(--ck-link);text-underline-offset:.2em}
+:is(.ck,.ck-acik,.ck-koyu) small{color:var(--ck-ikincil);font-size:.9375rem;line-height:1.5}
+:is(.ck,.ck-acik,.ck-koyu) :focus-visible{outline:3px solid var(--ck-link);outline-offset:4px}
+
+/* Tutar: rakamlar eşit genişlikte, tabloda sağa yaslı. Teknik veri: kod, renk, ölçü */
+.ck-sayi{font-variant-numeric:tabular-nums;white-space:nowrap}
+:is(th,td).ck-sayi{text-align:end}
+.ck-veri{font-family:var(--ck-veri)}
+
+/* Mavi çizgi alanı %45 ve %55 olarak böler, dar ekranda iki parçanın arasına yatay iner */
+.ck-bol{display:grid;grid-template-columns:var(--ck-eksen) 1fr}
+.ck-bol>*{padding:clamp(1.25rem,3vw,3rem);min-width:0}
+.ck-bol>:nth-child(2){border-inline-start:3px solid var(--ck-kobalt);margin-inline-start:-1.5px}
+@media(max-width:680px){.ck-bol{grid-template-columns:1fr}.ck-bol>:nth-child(2){border-inline-start:0;margin-inline-start:0;border-block-start:3px solid var(--ck-kobalt)}}
+
+/* Sitede hareket html[data-hareket] ile yönetilir (betik/hareket.ts). Bu kural yalnızca betiksiz ziyaretçi içindir. */
+@media(prefers-reduced-motion:reduce){html:not([data-hareket]) *,html:not([data-hareket]) :is(::before,::after){animation:none!important;transition:none!important;scroll-behavior:auto!important}}

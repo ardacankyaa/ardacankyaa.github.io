@@ -1,0 +1,15 @@
+---
+/** Üst satır: solda Ç, sağda menü. İç sayfalarda Ç ana sayfaya götürür. */
+import Menu from './Menu.astro';
+import { c, uc } from './ad-yolu';
+import { kisi, type Dil } from '../ayar';
+import { metinler } from '../metin';
+interface Props { dil: Dil; es: string; ana?: boolean; dizin?: boolean }
+const { dil, es, ana = false, dizin = false } = Astro.props;
+const m = metinler[dil];
+const Kutu = ana ? 'span' : 'a';
+---
+<div class="tavan">
+  <Kutu class="simge" {...(ana ? {} : { href: m.kok, 'aria-label': `${kisi.ad}, ${m.proje.anaSayfa}` })}><svg viewBox="3036 -13 688 895" aria-hidden="true"><path class="uc" d={uc} /><path d={c} /></svg></Kutu>
+  <Menu dil={dil} es={es} ana={ana} dizin={dizin} />
+</div>

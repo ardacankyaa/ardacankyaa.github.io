@@ -1,0 +1,128 @@
+/* İlk ekran, ChatGPT görsellerindeki düzen: solda ad ve projeler, sağda kaya. Kaydırınca kaya üç parçaya ayrılır. */
+.ilk{--ad:min(35cqw,72svh);position:relative}
+html[data-hareket] .ilk{height:calc(100svh + 205svh)}
+.tablo{
+  position:sticky;top:min(0px,100svh - var(--tablo,0px));display:grid;grid-template:auto 1fr auto/1fr;height:100svh;min-height:520px;overflow:hidden;
+  background:linear-gradient(#0000 66%,color-mix(in srgb,var(--ck-gece-katman) 18%,#0000) 74%,color-mix(in srgb,var(--ck-gece-katman) 48%,#0000) 82%,color-mix(in srgb,var(--ck-gece-katman) 60%,#0000) 88%,color-mix(in srgb,var(--ck-gece-katman) 26%,#0000) 95%,#0000),linear-gradient(90deg,var(--ck-gece-derin),color-mix(in srgb,var(--ck-gece-derin) 38%,#0000) 18%,#0000 40%,#0000 76%,color-mix(in srgb,var(--ck-gece-derin) 60%,#0000)),url(../gorsel/zemin-lacivert-genis.webp) 50%/cover,var(--ck-gece)
+}
+html:not([data-hareket]) .tablo{height:auto;min-height:max(100svh,520px)}
+/* "Projeler" bağlantısı kayanın açıldığı yere iner */
+.durak{position:absolute;top:calc(94svh + max(0px,var(--tablo,0px) - 100svh))}
+.tanit{position:relative;z-index:2;width:fit-content;height:fit-content;padding-left:var(--kenar);margin-top:clamp(12px,8.6svh,150px)}
+.tanit h1{width:var(--ad);overflow:clip}
+.tanit h1>svg{width:100%;height:auto;fill:var(--ck-tas)}
+.tanit .uc{fill:var(--ck-kobalt)}
+/* Ad yukarı çıkar, aynı yere "Seçili işler" gelir */
+.tanit .secili-is{position:absolute;left:var(--kenar);top:0;overflow:clip;padding-bottom:.14em;font-size:calc(var(--ad)*.206);line-height:1.06;pointer-events:none;text-wrap:wrap;width:min-content}
+/* İ noktaları maskenin altından görünmesin diye pay geniştir */
+.secili-is span{display:block;transform:translateY(135%)}
+.is{margin-top:clamp(14px,1.3cqw,26px);font-size:clamp(1.25rem,2.05cqw,2.75rem);line-height:1.3}
+.soz{max-width:26em;margin:.5em 0 .3em;font-size:clamp(1.0625rem,1.35cqw,1.75rem);line-height:1.4;text-wrap:balance}
+.kim{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.6em;margin-top:.15em;font-size:clamp(1rem,1.25cqw,1.75rem);line-height:1.4;color:var(--ck-ikincil)}
+.kim a{display:inline-flex;align-items:center;gap:.35em;min-height:44px;color:var(--ck-tas)!important;text-decoration-thickness:1px}
+.kisa{display:none}
+
+.kaya{position:absolute;z-index:1;right:3.4cqw;top:max(48svh,268px);width:min(54cqw,max(94svh,480px));aspect-ratio:5/4;transform:translateY(-50%)}
+.kaya-ic{position:relative;width:100%;aspect-ratio:5/4}
+.kaya picture{display:block;position:relative}
+.kaya img{width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+/* Tuval görselin üstüne birebir oturur, pay hareket ederken taşan kenarlar içindir */
+.kaya-tuval{position:absolute;left:-10%;top:-10%;width:120%;height:120%;cursor:grab;touch-action:pan-y}
+.kaya-tuval:active{cursor:grabbing}
+.canli picture{visibility:hidden}
+/* Kaya yerden biraz yukarıda durur; gölgesi altına düşer */
+/* Kendi katmanı baştan hazır: yoksa ilk kaydırmada çizilir ve kayayı bekletir */
+.golge{will-change:opacity;position:absolute;left:4%;right:-4%;top:94%;height:19%;background:radial-gradient(closest-side,#02070ee6,#02070ecc 24%,#02070e8c 48%,#02070e3d 72%,#02070e14 88%,#02070e00)}
+
+/* Açılan kaya: üç parça, her birinin üstünde projenin nesnesi */
+/* Öne gelen taş boyunun %3,7'si kadar taşar; alçak pencerede de menü yazılarının altında kalır */
+.yigin{--boy:max(380px,min(86svh,51cqw,92svh - 67px));position:absolute;z-index:1;right:4cqw;top:max(52svh,72px + var(--boy)*.537);width:50cqw;height:var(--boy);transform:translateY(-50%);container-type:size;display:grid;place-items:center;pointer-events:none}
+.yigin>div{position:relative;width:min(100cqw,97.8cqh);aspect-ratio:698/714;visibility:hidden}
+.dilim{position:absolute;display:block;opacity:0;pointer-events:auto;will-change:transform,opacity}
+.dilim img{width:100%;height:auto}
+.dilim:nth-child(1){z-index:3}.dilim:nth-child(2){z-index:2}
+
+/* Projeler: ad, tek cümle, ok. Seçilen satır parlar, öbürleri geri çekilir. */
+.isl{position:relative;z-index:2;align-self:end;width:38cqw;margin:0 0 clamp(20px,6.4svh,72px) var(--kenar)}
+.isl li{position:relative}
+.isl li::before,.isl li::after{content:"";position:absolute;inset:0 0 auto;border-top:1px solid color-mix(in srgb,var(--ck-metin-koyu-zemin) 34%,#0000)}
+.isl li::after{border-top:2px solid var(--ck-tas);transform:scaleX(0);transform-origin:0 0;transition:transform .45s var(--cikis)}
+.isl .secili::after{transform:none}
+.isl li a{display:grid;grid-template-columns:clamp(104px,8.6cqw,200px) minmax(0,1fr) 1em;gap:clamp(8px,1cqw,24px);align-items:center;min-height:clamp(54px,7.9svh,92px);padding-block:5px;color:var(--ck-tas)!important;text-decoration:none;transition:opacity .25s ease}
+.isl b{font:400 calc(clamp(1.3rem,1.72cqw,2.375rem)*var(--k,1))/1.08 var(--ck-baslik);overflow-wrap:anywhere}
+.isl li span{font-size:clamp(1.0625rem,1.18cqw,1.5625rem);line-height:1.35;color:color-mix(in srgb,var(--ck-tas) 80%,var(--ck-gece));text-wrap:balance;transition:color .25s ease}
+.isl p{border-top:1px solid color-mix(in srgb,var(--ck-metin-koyu-zemin) 34%,#0000)}
+.isl p a{display:inline-flex;align-items:center;gap:.5em;min-height:48px;color:var(--ck-tas)}
+.secim .isl li:not(.secili) a{opacity:.9}
+.isl .secili span,.isl a:is(:hover,:focus-visible) span{color:var(--ck-tas)}
+
+.ilk-hareket{display:none}
+/* Sistemi hareketi kapatmış ziyaretçiye hareketi açma yolu ilk ekranda durur */
+html[data-hareket=az] .ilk-hareket{display:inline-flex;position:absolute;z-index:3;right:3.4cqw;bottom:clamp(12px,3svh,32px)}
+
+/* Açılış: ad harf harf maskeden çıkar, noktası en son oturur; satırlar sırayla gelir. Bağlantılar ilk andan tıklanır. */
+@keyframes otur{from{opacity:0;transform:translateY(-160px)}40%{opacity:1}}
+@keyframes uza{from{transform:scaleX(0)}}
+html[data-hareket=acik][data-acilis]{
+ & .tablo .tavan{animation:belir .7s .3s both}
+ & .harf{animation:yuksel .95s calc(.12s + var(--i)*.05s) var(--cikis) backwards}
+ & .tanit .uc{animation:otur .55s 1.5s var(--cikis) backwards}
+ & .is{animation:sokul .8s .45s var(--cikis) backwards}
+ & :is(.soz,.kim){animation:sokul .8s .55s var(--cikis) backwards}
+ & .isl li::before{transform-origin:0 0;animation:uza .9s calc(.5s + var(--s)*.1s) var(--cikis) backwards}
+ & .isl li a{animation:sokul .7s calc(.6s + var(--s)*.1s) var(--cikis) backwards}
+}
+html[data-hareket=az][data-acilis]{
+ & .harf,& .uc{animation:belir .6s .1s both}
+ & :is(.is,.soz,.kim,.tavan){animation:belir .6s .3s backwards}
+ & .isl li a{animation:belir .5s calc(.5s + var(--s)*.12s) backwards}
+ & .kaya{animation:belir .9s .2s backwards}
+}
+.isl li:nth-child(1){--s:0}.isl li:nth-child(2){--s:1}.isl li:nth-child(3){--s:2}.isl li:nth-child(4){--s:3}
+/* Kaya hazır olana kadar görsel bekler; betik gecikirse görsel kendi gelir */
+html[data-hareket=acik][data-acilis] .kaya picture{animation:belir .8s 1.6s backwards}
+
+/* Alçak pencerede cümle listeye değmesin */
+@media(min-width:681px) and (max-height:660px){.soz{display:none}}
+@media(max-width:1000px){.uzun{display:none}.kisa{display:inline}.isl{width:41cqw}.yigin{width:47cqw;right:2.6cqw}}
+@media(min-width:681px) and (max-height:480px){.kaya{width:46cqw;right:2cqw}html[data-hareket] .ilk{height:auto}.tablo{position:relative;top:0;height:auto}}
+
+/* Dik ekran kendi düzenini kurar: ad üstte, taş ekranı doldurup sağ kenardan taşar, tanıtım altında, üç proje en altta yan yana.
+   Taş açılınca parçalar ekranın enini alır, seçilen projenin cümlesi tanıtımın yerine gelir. */
+@media(max-width:680px),(max-width:1000px) and (orientation:portrait){
+ .ilk{--liste:kalir;--ad:min(78cqw,39svh);--ust:clamp(8px,2.2svh,36px);--bas:min(11.6cqw,7.4svh);--tas-boy:max(150px,min(44cqw,31svh));--kayan:max(0px,var(--tablo,0px) - 100svh - 58px)}
+ html[data-hareket] .ilk{height:calc(100svh + 180svh)}
+ /* Taşın en az boyu vardır: kısa telefonda sahne ekrana sıkışmaz, uzar */
+ .tablo{height:auto;min-height:100svh;grid-template:auto auto minmax(var(--tas-boy),1fr) auto auto auto auto auto/minmax(0,1fr)}
+ /* Üst üste duranlar ikinci bir sütun açmasın */
+ .tablo>*,.tanit>*{grid-column:1}
+ .ilk:lang(en){--bas:min(9.9cqw,7.4svh)}
+ .tavan{grid-row:1}
+ .tanit{display:contents}
+ .tanit>*{z-index:2;margin:0 var(--kenar)}
+ .tanit h1{grid-row:2;margin-top:var(--ust)}
+ .tanit .is{grid-row:4;font-size:clamp(1.1875rem,min(5.4cqw,3svh),2rem)}
+ .tanit .soz{grid-row:5;margin-top:.25em;font-size:clamp(1.0625rem,2.6cqw,1.5rem)}
+ .tanit .kim{grid-row:6;font-size:clamp(1rem,2.4cqw,1.375rem);margin-bottom:clamp(4px,1.2svh,14px)}
+ /* Sahne uzunsa menü yukarıda kalır: başlık ve taşlar onun yerine çıkar */
+ .tanit .secili-is{grid-row:2;margin:0;left:var(--kenar);top:calc(var(--ust) + var(--kayan));width:auto;font-size:var(--bas);white-space:nowrap}
+ .kaya{grid-row:3;position:relative;right:auto;top:auto;transform:none;width:auto;aspect-ratio:auto;container-type:size}
+ .kaya-ic{--en:min(118cqw,(100cqh + 14px)*1.364);position:absolute;width:var(--en);left:max(-1cqw,108cqw - var(--en));top:calc(50% + 1px);transform:translateY(-50%)}
+ .yigin{grid-row:2/7;position:relative;right:auto;top:auto;transform:none;width:auto;height:auto;margin:calc(var(--ust) + var(--kayan) + var(--bas)*1.2) 0 68px}
+ .yigin>div{width:min(106cqw,97.8cqh)}
+ .isl{grid-row:7;width:auto;align-self:end;margin:0 var(--kenar) clamp(4px,1.6svh,24px)}
+ .isl li a{grid-template-columns:clamp(86px,18cqw,170px) minmax(0,1fr) 1em;gap:clamp(10px,2cqw,20px);min-height:clamp(52px,7.4svh,84px)}
+ .isl b{font-size:calc(clamp(1rem,min(5.1cqw,3.4svh),2rem)*var(--k,1))}
+ .isl li span{font-size:clamp(1.0625rem,2.6cqw,1.5rem)}
+ html[data-hareket] .isl{
+  & ul{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 10px}
+  & li a{display:flex;justify-content:space-between;gap:2px}
+  & li b{white-space:nowrap}
+  & li .ok{flex:none;width:.85em;opacity:.7}
+  /* Cümle listenin bütün enini kullanır, yalnız seçilen projeninki görünür */
+  & li span{position:absolute;left:calc(var(--s)*(-100% - 10px));bottom:100%;width:calc(var(--n)*100% + (var(--n) - 1)*10px);padding-bottom:14px;color:var(--ck-tas);opacity:0;transition:opacity .2s ease;pointer-events:none}
+  & .secili span{opacity:1;transition-delay:.08s}
+ }
+ html[data-hareket=az] .ilk-hareket{position:static;grid-area:8/1;justify-self:center;margin-bottom:8px}
+}
+@media(max-width:340px){html[data-hareket] .isl li .ok{display:none}}

@@ -1,0 +1,15 @@
+---
+import { metinler } from '../metin';
+import { projeleriAl } from '../veri';
+import type { Dil } from '../ayar';
+interface Props { dil: Dil; es: string; ana?: boolean; dizin?: boolean }
+const { dil, es, ana = false, dizin = false } = Astro.props;
+const m = metinler[dil], on = ana ? '' : m.kok, { tam } = await projeleriAl();
+---
+<nav class="menu" aria-label={m.menuAdi}>
+  <a href={tam ? m.projeKoku : `${on}#${m.capa.projeler}`} aria-current={dizin ? 'page' : undefined}>{m.menu.projeler}</a>
+  <a href={`${on}#${m.capa.hakkimda}`}>{m.menu.hakkimda}</a>
+  <a href={`${on}#${m.capa.iletisim}`}>{m.menu.iletisim}</a>
+  <span class="dil" aria-hidden="true">{dil.toUpperCase()} /</span>
+  <a href={es} lang={m.obur.dil} hreflang={m.obur.dil} aria-label={`${m.obur.kisa}, ${m.obur.uzun}`}>{m.obur.kisa}</a>
+</nav>

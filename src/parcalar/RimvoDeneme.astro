@@ -1,0 +1,42 @@
+---
+import { Image, Picture } from 'astro:assets';
+import konsol from '../gorsel/sahne/rimvo-konsol.webp';
+import topuz from '../gorsel/sahne/rimvo-bas.webp';
+import Durum from './Durum.astro';
+import { metinler } from '../metin';
+import type { Dil } from '../ayar';
+interface Props { dil: Dil }
+const m = metinler[Astro.props.dil], t = m.rimvo;
+const veri = JSON.stringify({ durum: t.durum, esle: t.esle, cozul: t.cozul, sesHatasi: t.sesHatasi });
+const kanallar = [['A', 'After hours', 118], ['B', 'Open circuit', 124]] as const;
+---
+<section class="deneme rimvo ck-koyu" id="rimvo" data-metin={veri} data-ses="/ses/after-hours.mp3,/ses/open-circuit.mp3" aria-labelledby="deneme-baslik">
+  <div class="anlat">
+    <h2 id="deneme-baslik" data-gel="baslik">{t.baslik}</h2>
+    <Durum metin={t.durum.bos} />
+    <div class="kumanda">
+      <button class="dugme sesli" type="button">{t.sesli}</button>
+      <button class="dugme bos sessiz" type="button">{t.sessiz}</button>
+      <button class="dugme esle" type="button" hidden>{t.esle}</button>
+      <button class="dugme bos durdur" type="button" hidden>{t.durdur}</button>
+    </div>
+  </div>
+  <div class="sahne" data-gel="sagdan">
+    <Picture src={konsol} formats={['avif', 'webp']} widths={[640, 960, 1500]} sizes="(max-width:680px) 100vw, 60vw" alt="" loading="lazy" />
+    <svg viewBox="0 0 1500 1040" aria-hidden="true">
+      {['matrix(161 0 0 131 443.5 358)', 'matrix(161 0 0 130 1071 268.3)'].map((yer, i) => <g transform={yer}><path class="iz" transform={`rotate(${150 - i * 8})`} d="M0-.9V-.7" /></g>)}
+    </svg>
+    <Image class="topuz" src={topuz} alt="" loading="lazy" />
+    {/* Tek sürgü: geniş ekranda konsoldaki yuvanın üstünde durur ve topuzu taşır, telefonda taşın altında geniş bir sürgü olur */}
+    <label class="surgu"><span class="gizli">{t.surgu}</span><b aria-hidden="true">A</b><input type="range" min="0" max="100" value="50"><b aria-hidden="true">B</b></label>
+  </div>
+  <div class="dalgalar" data-gel="yukari">
+    <canvas aria-hidden="true"></canvas>
+    <div class="cizgi"></div>
+    {kanallar.map(([k, ad, bpm]) => <p class={`kanal kanal-${k}`}>{ad} <span class="bpm"><b>{bpm}</b> BPM</span></p>)}
+  </div>
+  <p class="kaynak">{m.demo}. {t.hak}</p>
+</section>
+<script>
+  import '../betik/rimvo';
+</script>

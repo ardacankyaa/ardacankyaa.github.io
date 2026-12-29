@@ -1,0 +1,6 @@
+---
+/** Deneme sonucu: kısa hüküm ve açıklaması. Değişince ekran okuyucuya okunur. */
+interface Props { metin: string[] }
+const [kisa, uzun] = Astro.props.metin;
+---
+<p class="durum" aria-live="polite"><b>{kisa}</b> <span>{uzun}</span></p>

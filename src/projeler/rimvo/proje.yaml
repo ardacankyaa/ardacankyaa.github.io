@@ -1,0 +1,43 @@
+ad: RIMVO
+sira: 3
+yil: 2026
+lisans: MIT
+yapi: React, Web Audio API, AudioWorklet
+akis: dalga
+deneme: rimvo
+dilim: { gorsel: ../../gorsel/sahne/dilim-rimvo.webp, yer: [1.43, 65.27, 95.13], tas: [0.08, 0.95] }
+baglantilar:
+  - { adres: 'https://ardacankyaa.github.io/rimvo/', tr: RIMVO’yu tarayıcıda açın, en: Open RIMVO in your browser }
+  - { adres: 'https://github.com/ardacankyaa/rimvo', tr: RIMVO’nun kodu GitHub’da, en: RIMVO code on GitHub }
+kapak: { tr: ./kapak-tr.jpg, en: ./kapak-en.jpg }
+ekranlar:
+  - gorsel: ./konsol-tr.png
+    enGorsel: ./konsol-en.png
+    tr: RIMVO’nun çalışma ekranı. İki demo parçası yüklü.
+    en: The RIMVO console with two demo tracks loaded.
+tr:
+  cumle: İki parçayı tarayıcıda eşler ve karıştırır.
+  tanim: İki parçayı tarayıcıda karıştırıp kaydeden DJ konsolu. Kurulum ve hesap istemez, müzik cihazdan çıkmaz.
+  kararlar:
+    - sorun: { baslik: Kaymış ritim, metin: İki parçanın temposu farklıysa vuruşlar geçişte üst üste binmez. }
+      karar: { baslik: Tek düğmeyle eşleme, metin: 'Eşle, iki parçanın temposunu eşitler. Öbür parça çalıyorsa ve ritmi güvenilir bulunduysa vuruşları da hizalar.' }
+    - sorun: { baslik: Kişisel müzik, metin: Kendi parçasını deneyen biri onu bir sunucuya yüklemek istemeyebilir. }
+      karar: { baslik: Ses cihazda kalır, metin: 'Parçalar tarayıcıda işlenir, kayıt da orada yapılır. Hiçbir ses dosyası gönderilmez.' }
+    - sorun: { baslik: Kesilen bağlantı, metin: İnternet giderse tarayıcıdaki bir araç açılmayabilir. }
+      karar: { baslik: Çevrimdışı da açılır, metin: İlk ziyaretten sonra konsol bağlantı olmadan da çalışır. }
+  rol: İhtiyaçları ve işleyişi ben belirledim, yapay zekâ destekli kodlama araçlarıyla geliştirdim. İlk sürümden sonraki hafta dört sürüm daha çıkardım. Oturum kaydetme, Türkçe arayüz ve bağlantısız açılma bu sürümlerde geldi.
+  kanit: Kod her değişiklikte üç tarayıcı ortamında otomatik denenir. Bunlar geçmeden yeni sürüm yayımlanmaz.
+  sinir: Tempo ve ton birer tahmindir, gerektiğinde elle düzeltilir. Bir parça en çok 8, bir kayıt en çok 15 dakika olabilir.
+en:
+  cumle: Matches and mixes two tracks in the browser.
+  tanim: A DJ console that mixes and records two tracks in the browser. No install, no account, and the music stays on your device.
+  kararlar:
+    - sorun: { baslik: Drifting beats, metin: 'When two tracks have different tempos, their beats clash in the transition.' }
+      karar: { baslik: One button to sync, metin: 'Sync matches the two tempos. If the other track is playing and its rhythm was found reliably, it lines up the beats too.' }
+    - sorun: { baslik: Personal music, metin: Someone trying their own track may not want to upload it to a server. }
+      karar: { baslik: Audio stays on the device, metin: 'Tracks are processed and recorded in the browser. No audio file is sent anywhere.' }
+    - sorun: { baslik: Lost connection, metin: 'If the internet drops, a tool in the browser may not open.' }
+      karar: { baslik: It opens offline too, metin: 'After the first visit, the console works without a connection.' }
+  rol: I defined the needs and how it should work, and built it with AI coding tools. In the week after the first version I released four more. Saved sessions, the Turkish interface and offline use came with them.
+  kanit: Every change is tested automatically in three browser environments. A new version is not published until they pass.
+  sinir: Tempo and key are estimates and can be corrected by hand. A track can be up to 8 minutes long, a recording up to 15.

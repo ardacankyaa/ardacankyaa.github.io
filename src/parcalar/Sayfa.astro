@@ -1,0 +1,68 @@
+---
+import '../stil/cankaya.css';
+import '../stil/site.css';
+import '../stil/gecis.css';
+import baslikYazisi from '../stil/Cankaya.woff2?url';
+import paylasimTr from '../gorsel/paylasim-tr.jpg';
+import paylasimEn from '../gorsel/paylasim-en.jpg';
+import { kisi, type Dil } from '../ayar';
+
+interface Props {
+  dil: Dil;
+  baslik: string;
+  aciklama: string;
+  /** Aynı sayfanın öbür dildeki adresi */
+  es?: string;
+  kapak?: { src: string; width: number; height: number };
+  veri?: Record<string, unknown>[];
+  gizle?: boolean;
+}
+const { dil, baslik, aciklama, es, kapak = dil === 'tr' ? paylasimTr : paylasimEn, veri = [], gizle = false } = Astro.props;
+const tam = (yol: string) => new URL(yol, Astro.site).href;
+const adres = tam(Astro.url.pathname);
+const yerel = Astro.site!.hostname === 'localhost';
+const oburDil: Dil = dil === 'tr' ? 'en' : 'tr';
+const tr = dil === 'tr' ? adres : es && tam(es);
+---
+<!doctype html>
+<html lang={dil}>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{baslik}</title>
+    <style is:inline>@view-transition{navigation:auto}</style>
+    <script is:inline>addEventListener('pagereveal',function(e){window.gecis=e.viewTransition&&e.viewTransition.finished});(function(){var d=document.documentElement.dataset,h=null;try{h=localStorage.getItem('hareket')}catch(e){}d.hareket=h||(matchMedia('(prefers-reduced-motion:reduce)').matches?'az':'acik');var n=performance.getEntriesByType('navigation')[0]||{};if(n.type=='reload'||n.type!='back_forward'&&document.referrer.indexOf(location.origin+'/'))d.acilis=''})()</script>
+    <meta name="description" content={aciklama}>
+    {(yerel || gizle) && <meta name="robots" content="noindex">}
+    {!gizle && <link rel="canonical" href={adres}>}
+    {es && [
+      <link rel="alternate" hreflang={dil} href={adres}>,
+      <link rel="alternate" hreflang={oburDil} href={tam(es)}>,
+      <link rel="alternate" hreflang="x-default" href={tr}>,
+    ]}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content={kisi.ad}>
+    <meta property="og:locale" content={dil === 'tr' ? 'tr_TR' : 'en_US'}>
+    <meta property="og:title" content={baslik}>
+    <meta property="og:description" content={aciklama}>
+    <meta property="og:url" content={adres}>
+    <meta property="og:image" content={tam(kapak.src)}>
+    <meta property="og:image:width" content={String(kapak.width)}>
+    <meta property="og:image:height" content={String(kapak.height)}>
+    <meta property="og:image:alt" content={baslik}>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0B1B2D">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/simge.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preload" href={baslikYazisi} as="font" type="font/woff2" crossorigin>
+    {veri.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': veri })} />}
+  </head>
+  <body class="ck-koyu" id="bas">
+    <slot />
+    <script>
+      import '../betik/hareket';
+      import '../betik/gecis';
+    </script>
+  </body>
+</html>

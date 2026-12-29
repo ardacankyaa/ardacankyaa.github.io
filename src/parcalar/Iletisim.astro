@@ -1,0 +1,37 @@
+---
+import imza from '../gorsel/imza.svg?raw';
+import logo from '../gorsel/logo-acik.svg?raw';
+import Hareket from './Hareket.astro';
+import Ok from './Ok.astro';
+import { kisi, type Dil } from '../ayar';
+import { metinler } from '../metin';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const m = metinler[dil], t = m.iletisim;
+const gizle = (s: string) => s.replace('role="img" aria-label="Arda Çankaya"', '').replace('<svg ', '<svg aria-hidden="true" ');
+// Kitteki imza olduğu gibi durur. Üstündeki maske, kalemin izlediği yolu açar: imza baştan sona yazılır.
+const KALEM = 'M2802 4698L5157 2690C5365 2509 5600 2509 5559 2745C5517 2994 5406 3160 5226 3451L3357 6069L2280 7480C2210 7590 2130 7560 2276 7218C2526 6595 3080 5280 3800 5293C4049 5307 4188 5390 4603 5390L21600 5390';
+const yazilan = gizle(imza).replace('<path clip-path=', '<path mask="url(#kalem)" clip-path=').replace('</svg>', `<mask id="kalem" maskUnits="userSpaceOnUse" x="2000" y="2300" width="19700" height="5500"><path pathLength="1" d="${KALEM}" fill="none" stroke="#fff" stroke-width="330" stroke-linecap="round" stroke-linejoin="round"/></mask></svg>`);
+---
+<footer class="iletisim ck-koyu" id={m.capa.iletisim}>
+  <h2 data-gel="baslik">{t.baslik}</h2>
+  <div class="anlat">
+    <p class="gordu" hidden>{t.denendi}</p>
+    <p class="posta-satir" data-gel="yazi"><a class="posta" href={`mailto:${kisi.eposta}`}>{kisi.eposta}</a> <button class="kopyala" type="button" data-adres={kisi.eposta} data-bitti={t.kopyalandi} hidden><span class="simgeler" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1" /></svg><svg class="tik" viewBox="0 0 24 24"><path pathLength="1" d="M4.5 12.8l5 5L19.5 6.8" /></svg></span><span class="yazi" aria-live="polite">{t.kopyala}</span></button></p>
+    <p class="yollar" data-gel="yazi"><a class="yol" href={kisi.linkedin}>LinkedIn <Ok /></a> <a class="yol" href={kisi.github}>GitHub <Ok /></a></p>
+  </div>
+  <div class="imza" data-gel="imza"><Fragment set:html={yazilan} /><Fragment set:html={gizle(logo)} /></div>
+  <p class="taban"><span>{t.yer(kisi.sehir)}</span> <a class="yol" href={m.gizlilik.yol}>{m.gizlilik.kisa}</a> <Hareket dil={dil} /> <a class="yol" href="#bas">{t.basa} <svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4M5 11l7-7 7 7" /></svg></a></p>
+</footer>
+<script>
+  // Posta uygulaması olmayan ziyaretçi adresi tek dokunuşla alır; simge onaya dönüşür
+  const d = document.querySelector<HTMLButtonElement>('.kopyala')!, y = d.querySelector('.yazi')!, ilk = y.textContent!;
+  let bekle = 0;
+  d.hidden = !navigator.clipboard;
+  d.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(d.dataset.adres!); } catch { return; }
+    d.classList.add('oldu'); y.textContent = d.dataset.bitti!;
+    clearTimeout(bekle);
+    bekle = window.setTimeout(() => { d.classList.remove('oldu'); y.textContent = ilk; }, 2200);
+  });
+</script>

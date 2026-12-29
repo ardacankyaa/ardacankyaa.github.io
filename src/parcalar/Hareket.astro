@@ -1,0 +1,8 @@
+---
+/** Hareketi açıp kapatan düğme. Seçim tarayıcıda kalır, sistem ayarının önüne geçer. */
+import { metinler } from '../metin';
+import type { Dil } from '../ayar';
+interface Props { dil: Dil; class?: string }
+const h = metinler[Astro.props.dil].hareket;
+---
+<button class:list={['hareket', Astro.props.class]} type="button" data-ac={h.ac} data-azalt={h.azalt}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11M3 12h16M3 16h8" /></svg><span>{h.ac}</span></button>

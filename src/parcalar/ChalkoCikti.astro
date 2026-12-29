@@ -1,0 +1,11 @@
+---
+/** CHALKO'nun gerçek çıktısı, sitesinin önünde duran uç birim. `fark`: testte değişen iki satırı da gösterir. */
+import { asamalar, vurgu } from './chalko-ciktisi';
+interface Props { fark?: boolean; ad?: string }
+const [dosya, satirlar] = asamalar[1].kod[1];
+---
+<div class="uc-birim" style={Astro.props.ad && `view-transition-name:${Astro.props.ad}`}><div>
+  {Astro.props.fark && <p class="dosya">{dosya}</p>}
+  {Astro.props.fark && <pre class="fark">{satirlar.map(([i, s]) => <span class={i === '+' ? 'art' : 'eks'}>{i} {s.trim()}{'\n'}</span>)}</pre>}
+  <pre>{asamalar[1].cikti.filter((s) => s).map((s) => <span class={vurgu(s)}>{s}{'\n'}</span>)}</pre>
+</div></div>

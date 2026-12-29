@@ -1,0 +1,40 @@
+---
+import Sayfa from './Sayfa.astro';
+import IlkEkran from './IlkEkran.astro';
+import TepsyDeneme from './TepsyDeneme.astro';
+import Isler from './Isler.astro';
+import ProjeListesi from './ProjeListesi.astro';
+import Ok from './Ok.astro';
+import Hakkimda from './Hakkimda.astro';
+import Iletisim from './Iletisim.astro';
+import { projeleriAl } from '../veri';
+import { kisi, type Dil } from '../ayar';
+import { metinler } from '../metin';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const m = metinler[dil];
+const { hepsi, secili, diger, tam } = await projeleriAl();
+const kok = new URL('/', Astro.site).href, adres = new URL(m.kok, Astro.site).href;
+const veri = [
+  { '@type': 'WebSite', '@id': `${kok}#site`, url: kok, name: kisi.ad, inLanguage: ['tr', 'en'] },
+  { '@type': 'ProfilePage', '@id': `${adres}#sayfa`, url: adres, inLanguage: dil, isPartOf: { '@id': `${kok}#site` }, mainEntity: { '@id': `${kok}#kisi` } },
+  { '@type': 'Person', '@id': `${kok}#kisi`, name: kisi.ad, alternateName: kisi.digerAd, description: m.aciklama, url: kok, sameAs: [kisi.linkedin, kisi.github] },
+];
+---
+<Sayfa dil={dil} baslik={m.baslik} aciklama={m.aciklama} es={metinler[m.obur.dil].kok} veri={veri}>
+  <a class="atla" href="#icerik">{m.atla}</a>
+  <IlkEkran dil={dil} projeler={secili} toplam={hepsi.length} />
+  <main id="icerik" tabindex="-1">
+    <TepsyDeneme dil={dil} />
+    <Isler dil={dil} projeler={secili.filter((p) => p.data.deneme !== 'tepsy')} />
+    {tam && (
+      <section class="diger ck-acik" aria-labelledby="diger-baslik">
+        <h2 id="diger-baslik" data-gel="baslik">{m.digerProjeler}</h2>
+        <ProjeListesi dil={dil} projeler={diger.slice(0, 5)} />
+        <p data-gel="yazi"><a class="dugme" href={m.projeKoku}>{m.tumProjeler} ({hepsi.length}) <Ok /></a></p>
+      </section>
+    )}
+    <Hakkimda dil={dil} />
+  </main>
+  <Iletisim dil={dil} />
+</Sayfa>

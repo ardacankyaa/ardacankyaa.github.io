@@ -1,0 +1,78 @@
+---
+/** Ziyaretçi iki kişinin yerine geçer: solda garson, sağda kasa, aralarında markanın mavi çizgisi. */
+import { Image, Picture } from 'astro:assets';
+import logo from '../gorsel/tepsy-logo.webp';
+import tas from '../gorsel/sahne/tepsy.webp';
+import Durum from './Durum.astro';
+import Ok from './Ok.astro';
+import { metinler } from '../metin';
+import type { Dil } from '../ayar';
+interface Props { dil: Dil; sayfada?: boolean }
+const { dil, sayfada = false } = Astro.props;
+const m = metinler[dil], t = m.tepsy, f = t.tutar;
+const veri = JSON.stringify({ durum: t.durum, dugme: { ...t.dugme, eskiKaydet: t.dugme.kaydet(f.eski), yeniKaydet: t.dugme.kaydet(f.yeni) }, eski: f.eski, yeni: f.yeni, etiket: [t.tutarlar[0], t.denenen, t.kaydedilen] });
+---
+<section class="tepsy ck-acik" id="tepsy" data-d="0" data-metin={veri} aria-labelledby="tepsy-baslik">
+  <div class="giris">
+    <h2 id="tepsy-baslik" data-gel="baslik">{t.baslik}</h2>
+    <p data-gel="yazi">{t.giris}</p>
+    <noscript><p>{t.betiksiz}</p></noscript>
+  </div>
+  <div class="iki-yan">
+    <div class="garson" data-gel="soldan">
+      <h3><span>1</span> {t.garson}</h3>
+      <div class="cihaz">
+        <p class="tel-ust"><b>{t.masa}</b><span>{t.bolge}</span></p>
+        <p class="ozet"><svg class="tik" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 12.8l5 5L19.5 6.8" /></svg> {t.ozet}</p>
+        <ul>
+          <li><span>1</span> Caffe Latte</li>
+          <li><span>1</span> Cappuccino</li>
+          <li class="yeni"><span>1</span> Espresso</li>
+        </ul>
+        <button class="dugme ekle" type="button">{t.dugme.ekle}</button>
+      </div>
+    </div>
+    <div class="ayrim" data-gel="cizgi" aria-hidden="true"></div>
+    <div class="kasa" data-gel="sagdan">
+      <h3><span>2</span> {t.kasa}</h3>
+      <figure class="sahne">
+        <Picture src={tas} formats={['avif', 'webp']} widths={[640, 960, 1352]} sizes="(max-width:680px) 138vw, 46vw" alt="" loading="lazy" />
+        <div class="fis">
+          <Image src={logo} alt="TEPSY" width={120} densities={[1, 2]} loading="lazy" />
+          <p class="ust"><span>{t.masa}</span><span>{t.bolge}</span></p>
+          <table>
+            <tbody>
+              <tr><th scope="row">Caffe Latte</th><td>{f.latte}</td></tr>
+              <tr><th scope="row">Cappuccino</th><td>{f.cappuccino}</td></tr>
+              <tr class="yeni"><th scope="row">Espresso</th><td>{f.espresso}</td></tr>
+            </tbody>
+          </table>
+          <div class="son-kisim">
+            <p class="top"><span>{t.toplam}</span><span class="tutar">{f.eski}</span></p>
+            <s class="eski">{f.eski}</s>
+          </div>
+          <svg class="odendi" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 12.8l5 5L19.5 6.8" /></svg>
+        </div>
+      </figure>
+      <div class="kasa-alt">
+        <dl class="tutarlar">
+          <div><dt class="tutar-adi">{t.tutarlar[0]}</dt><dd><span class="gorunen">{f.eski}</span></dd></div>
+          <div><dt>{t.tutarlar[1]}</dt><dd><span class="guncel">{f.eski}</span><span class="fark">{t.fark}</span></dd></div>
+        </dl>
+        <button class="dugme kaydet" type="button">{t.dugme.kaydet(f.eski)}</button>
+        <Durum metin={t.durum[0]} />
+      </div>
+    </div>
+    <span class="ucan" aria-hidden="true">Espresso <b>{f.espresso}</b></span>
+  </div>
+  <div class="ispat">
+    <dl class="kanit" data-gel="sira">{t.kanit.map(([sayi, ne]) => <div><dt>{sayi}</dt><dd>{ne}</dd></div>)}</dl>
+    <div class="yan">
+      <p class="not" data-gel="yazi">{m.demo}. {t.not}{!sayfada && <><br /><a class="yol" href={`${m.projeKoku}tepsy/`}>{t.devam} <Ok /></a></>}</p>
+      <details class="yontem"><summary>{t.yontem.soru}</summary>{t.yontem.yanit.map((y) => <p>{y}</p>)}</details>
+    </div>
+  </div>
+</section>
+<script>
+  import '../betik/tepsy';
+</script>

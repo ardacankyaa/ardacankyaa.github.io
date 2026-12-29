@@ -1,0 +1,26 @@
+---
+/** Kısa gizlilik sayfası. Barındıran hizmet değişirse metin.ts içindeki "acinca" bölümü yeniden yazılmalı. */
+import Sayfa from './Sayfa.astro';
+import Tavan from './Tavan.astro';
+import Iletisim from './Iletisim.astro';
+import Ok from './Ok.astro';
+import { kisi, type Dil } from '../ayar';
+import { metinler } from '../metin';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const m = metinler[dil], t = m.gizlilik, es = metinler[m.obur.dil].gizlilik.yol;
+---
+<Sayfa dil={dil} baslik={`${t.baslik} | ${kisi.ad}`} aciklama={t.aciklama} es={es}>
+  <a class="atla" href="#icerik">{m.atla}</a>
+  <header><Tavan dil={dil} es={es} /></header>
+  <main id="icerik" tabindex="-1" class="dizin gizlilik">
+    <h1 data-gel="baslik">{t.baslik}</h1>
+    <p class="giris-yazi">{t.giris}</p>
+    <section><h2>{t.acinca[0]}</h2><div><p>{t.acinca[1]}</p><p><a class="yol" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">{t.bildirim} <Ok /></a></p></div></section>
+    <section><h2>{t.tarayici[0]}</h2><p>{t.tarayici[1]}</p></section>
+    <section><h2>{t.yazinca[0]}</h2><p>{t.yazinca[1]}</p></section>
+    <section><h2>{t.haklar[0]}</h2><div><p>{t.haklar[1]}</p><p><a class="yol" href={`mailto:${kisi.eposta}`}>{kisi.eposta}</a></p></div></section>
+    <p class="tarih">{t.tarih}</p>
+  </main>
+  <Iletisim dil={dil} />
+</Sayfa>

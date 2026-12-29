@@ -1,0 +1,21 @@
+---
+import { Picture } from 'astro:assets';
+import Ok from './Ok.astro';
+import portre from '../gorsel/portre.webp';
+import { kisi, type Dil } from '../ayar';
+import { metinler } from '../metin';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const m = metinler[dil], h = m.hakkimda;
+---
+<section class="hakkimda ck-acik" id={m.capa.hakkimda} aria-labelledby="hakkimda-baslik">
+  <div class="sol">
+    <h2 id="hakkimda-baslik" data-gel="baslik">{h.baslik}</h2>
+    <figure class="portre" data-gel="perde"><div class="ort"><Picture src={portre} formats={['avif', 'webp']} widths={[420, 760, 1160]} sizes="(max-width: 680px) 91vw, (max-width: 1000px) 420px, 36vw" quality={84} alt={h.portre} loading="lazy" decoding="async" /></div></figure>
+  </div>
+  <div class="sag">
+    {h.paragraflar.map((p, i) => <p class:list={{ buyuk: i === 0 }} data-gel={i ? 'yazi' : 'baslik'}>{p}</p>)}
+    <p class="yollar" data-gel="yazi"><a class="yol" href={kisi.ozgecmis[dil]}>{h.ozgecmis} <Ok /></a> <a class="yol" href={kisi.linkedin}>LinkedIn <Ok /></a></p>
+    <dl class="bilgiler" data-gel="sira">{h.bilgiler.map(([ne, deger]) => <div><dt>{ne}</dt><dd>{deger}</dd></div>)}</dl>
+  </div>
+</section>

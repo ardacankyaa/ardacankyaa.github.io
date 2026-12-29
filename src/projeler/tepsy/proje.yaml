@@ -1,0 +1,45 @@
+ad: TEPSY
+sira: 1
+yil: 2026
+lisans: MIT
+yapi: Next.js, React, Socket.IO, Prisma, SQLite
+akis: birlesme
+deneme: tepsy
+dilim: { gorsel: ../../gorsel/sahne/dilim-tepsy.webp, yer: [0.57, 0, 98.85], tas: [0.05, 0.98] }
+baglantilar:
+  - { adres: 'https://github.com/ardacankyaa/tepsy', tr: TEPSY’nin kodu GitHub’da, en: TEPSY code on GitHub }
+kapak: { tr: ./kapak-tr.jpg, en: ./kapak-en.jpg }
+ekranlar:
+  - gorsel: ./salon.png
+    tr: Salon planı. B-1 masasının hesabı sağda açık, toplam 170,00 ₺. Demo verisi.
+    en: The floor plan. Table B-1’s bill is open on the right, 170.00 ₺ in total. Demo data, Turkish interface.
+  - gorsel: ./qr-menu.png
+    dar: true
+    tr: Müşterinin QR koduyla açtığı menü. Demo verisi.
+    en: The menu a guest opens with the QR code. Demo data, Turkish interface.
+tr:
+  cumle: Hesap değiştiğinde yanlış ödeme kaydını önler.
+  tanim: Restoranda masa, sipariş, mutfak ve hesabı tek bir akışta toplayan açık kaynaklı uygulama.
+  kararlar:
+    - sorun: { baslik: Yanlış sipariş, metin: Müşteri telefonundan yanlışlıkla sipariş gönderebilir. }
+      karar: { baslik: Sipariş garsonu bekler, metin: QR siparişi ancak garson onayından sonra mutfağa iletilir. }
+    - sorun: { baslik: Değişen tutar, metin: Kasiyer hesabı alırken masaya yeni sipariş eklenebilir. }
+      karar: { baslik: Eski tutar kaydedilmez, metin: 'TEPSY kaydı reddeder, tutarı yeniler ve nedenini söyler.' }
+    - sorun: { baslik: Kayıt kaybı, metin: İade yapılırken asıl ödemenin kaydı silinebilir. }
+      karar: { baslik: İade ayrı yazılır, metin: 'Gerekçesiyle ayrı bir kayıt olur, yalnızca yönetici girebilir.' }
+  rol: 'TEPSY iki soruyla başladı: Bir sipariş neden unutulur, hesabı bölüştürmek neden bu kadar uzun sürer? İhtiyaçları, iş akışını ve ekranları ben belirledim. Kodu yapay zekâ araçlarıyla yazdırdım, sonucu değerlendirip eksikleri yeniden yaptırdım. Kasadaki tutarla güncel hesabı karşılaştıran kontrol 1.1.4 sürümünde eklendi.'
+  kanit: Demo verisiyle, kontrol açıkken yapılan 10 denemede değişen hesap hiç yanlış tutarla kaydedilmedi. Kontrol kapalıyken 10 denemenin 9’unda yanlış tutar kaydedildi.
+  sinir: Çalışan bir restoranda henüz denenmedi. Kart ödemesini ve iadeyi yalnızca kaydeder, bankadaki işlemi başlatmaz ya da geri almaz. Çıktıları mali fiş yerine geçmez.
+en:
+  cumle: Prevents a wrong payment record when the bill changes.
+  tanim: An open-source application that brings a restaurant’s tables, orders, kitchen and bill into one flow.
+  kararlar:
+    - sorun: { baslik: Mistaken order, metin: A guest can send an order by mistake from their phone. }
+      karar: { baslik: The order waits for a waiter, metin: A QR order reaches the kitchen only after a waiter approves it. }
+    - sorun: { baslik: Changed amount, metin: A new order can be added while the cashier is taking payment. }
+      karar: { baslik: The old amount is not recorded, metin: 'TEPSY refuses the record, refreshes the amount and explains why.' }
+    - sorun: { baslik: Lost record, metin: A refund could erase the original payment record. }
+      karar: { baslik: Refunds are recorded separately, metin: 'Each refund needs a reason, and only an administrator can enter it.' }
+  rol: 'TEPSY started with two questions: why does an order get forgotten, and why does splitting a bill take so long? I set the requirements, the workflow and the screens. I had the code written with AI coding tools, reviewed the result and requested corrections. The check that compares the amount at the till with the current bill was added in version 1.1.4.'
+  kanit: In 10 trials with demo data and the check on, a changed bill was never recorded with the wrong amount. With the check off, 9 of 10 trials recorded a wrong amount.
+  sinir: It has not been tried in a working restaurant yet. It only records card payments and refunds; it does not start or reverse anything at the bank. Its printouts are not fiscal receipts.

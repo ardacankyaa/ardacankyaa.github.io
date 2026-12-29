@@ -1,0 +1,70 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Picture, getImage } from 'astro:assets';
+import Tavan from './Tavan.astro';
+import Ok from './Ok.astro';
+import Hareket from './Hareket.astro';
+import { uc, arda, cankaya, harfler } from './ad-yolu';
+import kaya from '../gorsel/kaya.png';
+import derinlik from '../gorsel/kaya-derinlik.webp?url&no-inline';
+import '../stil/ilk-ekran.css';
+import { kisi, type Dil } from '../ayar';
+import { metinler } from '../metin';
+interface Props { dil: Dil; projeler: CollectionEntry<'projeler'>[]; toplam: number }
+const { dil, projeler, toplam } = Astro.props;
+const m = metinler[dil], es = metinler[m.obur.dil].kok;
+// Uzun sözcüklü ad sütuna sığacak kadar küçülür, ortasından bölünmez
+const kucult = (ad: string) => { const u = Math.max(...ad.split(' ').map((s) => s.length)); return ad.length > 10 ? `--k:${Math.min(0.78, 6 / u).toFixed(2)}` : ''; };
+const boy = (format: 'avif' | 'webp', quality: number) =>
+  Promise.all([800, 1100, 1600].map(async (width) => `${(await getImage({ src: kaya, width, format, quality })).src} ${width}w`)).then((d) => d.join(', '));
+const avif = await boy('avif', 52), webp = await boy('webp', 74);
+const yedek = (await getImage({ src: kaya, width: 1100, format: 'webp', quality: 74 })).src;
+const enler = '(max-width:680px) 118vw, 54vw';
+const ilkSatir = harfler(arda), ikinciSatir = harfler(cankaya);
+---
+<header class="ilk ck-koyu" id="ilk">
+  <div class="tablo">
+    <Tavan dil={dil} es={es} ana />
+    <div class="tanit">
+      <h1 aria-label={kisi.ad}>
+        <svg viewBox="-40 -13 4622 1807" aria-hidden="true">
+          <svg x="-40" y="-13" width="4622" height="760" viewBox="-40 -13 4622 760">{ilkSatir.map((d, i) => <path class="harf" style={`--i:${i}`} d={d} />)}</svg>
+          <svg x="-40" y="860" width="4622" height="940" viewBox="3036 -52 4622 940"><path class="uc" d={uc} />{ikinciSatir.map((d, i) => <path class="harf" style={`--i:${i + 3}`} d={d} />)}</svg>
+        </svg>
+      </h1>
+      <p class="is">{m.ilk.is}</p>
+      <p class="soz">{m.ilk.soz}</p>
+      <p class="kim"><span><span class="uzun">{m.ilk.bolum[0]}</span><span class="kisa">{m.ilk.bolum[1]}</span>{m.ilk.kim(kisi.sehir)}</span> <a href={kisi.ozgecmis[dil]}>{m.ilk.ozgecmis} <Ok /></a></p>
+      <h2 class="secili-is" id="secili-is"><span>{m.seciliIsler}</span></h2>
+    </div>
+    <div class="kaya"><div class="kaya-ic" id="kaya" data-derinlik={derinlik}>
+      <span class="golge"></span>
+      <picture>
+        <source type="image/avif" srcset={avif} sizes={enler} />
+        <img src={yedek} srcset={webp} sizes={enler} width="1600" height="1280" alt="" fetchpriority="high" />
+      </picture>
+    </div></div>
+    <div class="yigin" aria-hidden="true">
+      <div>
+        {projeler.map(({ id, data: p }, no) => (
+          <a class="dilim" data-tas={p.dilim!.tas.join()} data-no={no} href={`${m.projeKoku}${id}/`} tabindex="-1" style={`left:${p.dilim!.yer[0]}%;top:${p.dilim!.yer[1]}%;width:${p.dilim!.yer[2]}%`}>
+            <Picture src={p.dilim!.gorsel} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 720, 1062]} sizes="(max-width:680px) 88vw, 48vw" alt="" loading="eager" fetchpriority="low" draggable="false" />
+          </a>
+        ))}
+      </div>
+    </div>
+    <nav class="isl" aria-labelledby="secili-is">
+      <ul style={`--n:${projeler.length}`}>
+        {projeler.map(({ id, data: p }) => (
+          <li><a href={`${m.projeKoku}${id}/`}><b style={kucult(p.ad)}>{p.ad}</b> <span>{p[dil].cumle}</span> <Ok /></a></li>
+        ))}
+      </ul>
+      {toplam > projeler.length && <p><a href={m.projeKoku}>{m.tumProjeler} ({toplam}) <Ok /></a></p>}
+    </nav>
+    <Hareket dil={dil} class="ilk-hareket" />
+  </div>
+  <span class="durak" id={m.capa.projeler}></span>
+</header>
+<script>
+  import '../betik/ilk-ekran';
+</script>

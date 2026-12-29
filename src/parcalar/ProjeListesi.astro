@@ -1,0 +1,29 @@
+---
+/** Proje satırları. Geniş ekranda üstüne gelinen satırın görseli yandaki pencereye kayar, dar ekranda görsel satırın içindedir. */
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { metinler } from '../metin';
+import type { Dil } from '../ayar';
+interface Props { dil: Dil; projeler: CollectionEntry<'projeler'>[] }
+const { dil, projeler } = Astro.props;
+const m = metinler[dil];
+const kucult = (ad: string) => { const u = Math.max(...ad.split(' ').map((s) => s.length)); return ad.length > 10 ? `--k:${Math.min(0.78, 6 / u).toFixed(2)}` : ''; };
+---
+<div class="pliste">
+  <ul>
+    {projeler.map(({ id, data: p }) => (
+      <li><a href={`${m.projeKoku}${id}/`}>
+        <b style={kucult(p.ad)}>{p.ad}</b>
+        <span>{p[dil].cumle}</span>
+        <span class="yil">{p.yil}</span>
+        <Image class="kucuk" src={p.kapak[dil]} widths={[240, 480]} sizes="(max-width:1000px) 30vw, 1px" alt="" loading="lazy" />
+      </a></li>
+    ))}
+  </ul>
+  <div class="onizleme" aria-hidden="true"><div>
+    {projeler.map(({ data: p }) => <Image src={p.kapak[dil]} widths={[640, 1280]} sizes="(max-width:1000px) 1px, 39vw" alt="" loading="lazy" />)}
+  </div></div>
+</div>
+<script>
+  import '../betik/onizleme';
+</script>

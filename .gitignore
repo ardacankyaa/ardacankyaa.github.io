@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env*
+# Kişisel kaynaklar depoya girmez
+Kaynak/
+*.docx
+*.doc
+# Görsel hazırlama araçları yalnızca bu bilgisayarda durur; derlemenin kullandıkları girer
+araclar/*
+!araclar/gizlilik.mjs
+!araclar/guvenlik.mjs
+!araclar/dogrulanmis-pdf.json
+# Sitede kullanılmayan eski görseller
+src/gorsel/sahne/kart.webp
+src/gorsel/sahne/rimvo.webp
+src/gorsel/sahne/rimvo-surgu.webp

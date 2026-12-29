@@ -1,0 +1,34 @@
+---
+/** Ana sayfada, denemesi olan projenin ardından gelen işler. Her biri kendi gerçek ekranı ya da çıktısıyla durur. */
+import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Ok from './Ok.astro';
+import ChalkoCikti from './ChalkoCikti.astro';
+import { metinler } from '../metin';
+import type { Dil } from '../ayar';
+interface Props { dil: Dil; projeler: CollectionEntry<'projeler'>[] }
+const { dil, projeler } = Astro.props;
+const m = metinler[dil];
+---
+<div class="isler">
+  {projeler.map(({ id, data: p }) => {
+    const t = p[dil], k = t.kararlar[p.one], e = p.ekranlar.find((e) => !e.dar);
+    return (
+      <article class={`is-paneli ck-koyu p-${id}`} data-proje={id}>
+        <div class="yazi">
+          <h2 data-gel="baslik">{p.ad}</h2>
+          <p class="tanim" data-gel="yazi">{t.tanim}</p>
+          <dl data-gel="sira">
+            <div><dt>{m.proje.sorun}</dt><dd>{k.sorun.metin}</dd></div>
+            <div><dt>{m.proje.karar}</dt><dd>{k.karar.metin}</dd></div>
+          </dl>
+          <p data-gel="yazi"><a class="dugme" href={`${m.projeKoku}${id}/`}>{m.incele(p.ad)} <Ok /></a></p>
+        </div>
+        <div class:list={['gorsel', { katli: id === 'chalko' }]} data-gel="perde">
+          <div class="ort"><Picture src={(e && (e[dil + 'Gorsel' as 'enGorsel'] ?? e.gorsel)) ?? p.kapak[dil]} formats={['avif', 'webp']} fallbackFormat="webp" widths={[640, 1024, 1440]} sizes="(max-width:680px) 130vw, 58vw" alt={e?.[dil] ?? ''} loading="lazy" /></div>
+          {id === 'chalko' && <ChalkoCikti fark />}
+        </div>
+      </article>
+    );
+  })}
+</div>

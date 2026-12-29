@@ -1,0 +1,7 @@
+---
+import ProjeSayfasi from '../../../parcalar/ProjeSayfasi.astro';
+import { projeYollari } from '../../../proje-yollari';
+export const getStaticPaths = projeYollari;
+const { proje, sonraki } = Astro.props;
+---
+<ProjeSayfasi dil="en" proje={proje} sonraki={sonraki} />

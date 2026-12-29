@@ -1,0 +1,14 @@
+---
+/** Kitteki akış çizimleri. Renkler zeminden gelir; kobalt yalnızca işin yön değiştirdiği çizgidedir. */
+interface Props { ad: string }
+const { ad } = Astro.props;
+const dosyalar = import.meta.glob<string>('../gorsel/akislar/*.svg', { query: '?raw', import: 'default', eager: true });
+const ham = dosyalar[`../gorsel/akislar/${ad}.svg`];
+if (!ham) throw new Error(`Akış çizimi yok: ${ad}`);
+const [yol, cizgi] = [...ham.matchAll(/ d="([^"]+)"/g)].map((e) => e[1]);
+const kalin = ad === 'veri' ? 8 : 5;
+---
+  <svg class="akis" viewBox="0 0 1200 320" aria-hidden="true">
+    <path class="iplik" d={yol} fill="none" stroke="currentColor" stroke-width={kalin * 0.7} stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+    <path class="bolen" d={cizgi} />
+  </svg>

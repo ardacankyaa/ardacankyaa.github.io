@@ -1,0 +1,90 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image, Picture, getImage } from 'astro:assets';
+import Sayfa from './Sayfa.astro';
+import Tavan from './Tavan.astro';
+import Akis from './Akis.astro';
+import Ok from './Ok.astro';
+import TepsyDeneme from './TepsyDeneme.astro';
+import ChalkoDeneme from './ChalkoDeneme.astro';
+import RimvoDeneme from './RimvoDeneme.astro';
+import ChalkoCikti from './ChalkoCikti.astro';
+import Iletisim from './Iletisim.astro';
+import { kisi, type Dil } from '../ayar';
+import { metinler } from '../metin';
+interface Props { dil: Dil; proje: CollectionEntry<'projeler'>; sonraki: CollectionEntry<'projeler'> }
+const { dil, proje, sonraki } = Astro.props;
+const m = metinler[dil], y = m.proje, p = proje.data, t = p[dil];
+const es = `${metinler[m.obur.dil].projeKoku}${proje.id}/`;
+const kok = new URL('/', Astro.site).href;
+const veri = [
+  {
+    '@type': 'CreativeWork', name: p.ad, description: t.tanim, inLanguage: dil, dateCreated: String(p.yil),
+    url: new URL(Astro.url.pathname, Astro.site).href, image: new URL(p.kapak[dil].src, Astro.site).href,
+    sameAs: p.baglantilar.map((b) => b.adres), creator: { '@type': 'Person', '@id': `${kok}#kisi`, name: kisi.ad },
+  },
+];
+const genis = p.ekranlar.find((e) => !e.dar), dar = p.ekranlar.find((e) => e.dar);
+const ekran = genis && (genis[dil + 'Gorsel' as 'enGorsel'] ?? genis.gorsel);
+/** Telefonda ekranın bir bölümü görünür; bütünü bu bağlantıyla açılır, iki parmakla büyür */
+const buyuk = ekran && (await getImage({ src: ekran, width: Math.min(ekran.width, 2000), format: 'webp', quality: 82 })).src;
+/** Listedeki görsel bu sayfanın kapağına dönüşür (betik/gecis.ts) */
+const ortak = `view-transition-name:is-${proje.id}`;
+---
+<Sayfa dil={dil} baslik={`${p.ad}: ${t.cumle.replace(/\.$/, '')} | ${kisi.ad}`} aciklama={t.tanim} es={es} kapak={p.kapak[dil]} veri={veri}>
+  <a class="atla" href="#icerik">{m.atla}</a>
+  <header class="vitrin ck-koyu">
+    <Tavan dil={dil} es={es} />
+    <div class="anlat">
+      <h1 class:list={{ uzun: p.ad.length > 12 }}><span style={`view-transition-name:ad-${proje.id}`}>{p.ad}</span></h1>
+      <p class="tanim">{t.tanim}</p>
+      <div class="rolum"><h2>{y.rol}</h2><p>{t.rol}</p></div>
+      <ul class="baglar">{p.baglantilar.map((b) => <li><a class="yol" href={b.adres}>{b[dil]} <Ok /></a></li>)}</ul>
+    </div>
+    <figure class:list={['urun', { ciftli: dar, katli: p.deneme === 'chalko' }]}>
+      {genis && ekran ? (
+        <Picture src={ekran} formats={['avif', 'webp']} alt={genis[dil]} widths={[640, 1024, 1440]} sizes="(max-width:680px) 130vw, 58vw" loading="eager" decoding="sync" fetchpriority="high" style={ortak} />
+      ) : p.cizim ? (
+        <div class="cizim" style={`background:${p.cizim.zemin};${ortak}`}><Image src={p.cizim.gorsel} alt="" loading="eager" /></div>
+      ) : (
+        <Image src={p.kapak[dil]} alt="" widths={[640, 1280]} sizes="(max-width:680px) 100vw, 58vw" loading="eager" decoding="sync" fetchpriority="high" style={ortak} />
+      )}
+      {dar && <Picture src={dar.gorsel} pictureAttributes={{ class: 'telefon' }} formats={['avif', 'webp']} alt={dar[dil]} widths={[195, 390]} sizes="(max-width:680px) 30vw, 13vw" loading="eager" decoding="sync" style="view-transition-name:on-sayfa" />}
+      {p.deneme === 'chalko' && <ChalkoCikti ad="on-sayfa" />}
+      <figcaption>{(genis ?? p.cizim)?.[dil]}{buyuk && <><br /><a class="yol buyut" href={buyuk}>{y.buyut} <Ok /></a></>}</figcaption>
+    </figure>
+  </header>
+  <main id="icerik" tabindex="-1">
+    {p.deneme === 'tepsy' && <TepsyDeneme dil={dil} sayfada />}
+    {p.deneme === 'chalko' && <ChalkoDeneme dil={dil} />}
+    {p.deneme === 'rimvo' && <RimvoDeneme dil={dil} />}
+    <section class="kararlar ck-acik" aria-label={`${y.sorun}, ${y.karar}`}>
+      <Akis ad={p.akis} />
+      <div class="ikili adlar" aria-hidden="true"><p>{y.sorun}</p><p>{y.karar}</p></div>
+      {t.kararlar.map((k) => (
+        <div class="ikili">
+          <div data-gel="soldan"><p class="etiket">{y.sorun}</p><h2>{k.sorun.baslik}</h2><p>{k.sorun.metin}</p></div>
+          <div data-gel="sagdan"><p class="etiket">{y.karar}</p><h3>{k.karar.baslik}</h3><p>{k.karar.metin}</p></div>
+        </div>
+      ))}
+    </section>
+    <section class="hesap ck-acik" data-gel="sira" aria-label={`${y.kanit}, ${y.sinir}, ${y.teknik}`}>
+      {([[y.kanit, t.kanit], [y.sinir, t.sinir]] as const).map(([ne, metin]) => <div><h2>{ne}</h2><p>{metin}</p></div>)}
+      <div>
+        <h2>{y.teknik}</h2>
+        <dl class="kimlik">
+          <div><dt>{y.yapi}</dt><dd>{p.yapi}</dd></div>
+          <div><dt>{y.lisans}</dt><dd>{p.lisans}</dd></div>
+          <div><dt>{y.yil}</dt><dd>{p.yil}</dd></div>
+        </dl>
+      </div>
+    </section>
+    <a class="sonraki ck-koyu" href={`${m.projeKoku}${sonraki.id}/`}>
+      <span>{y.sonraki}</span>
+      <b><span style={`view-transition-name:ad-${sonraki.id}`}>{sonraki.data.ad}</span> <Ok /></b>
+      <span class="cumle">{sonraki.data[dil].cumle}</span>
+      {sonraki.data.dilim && <div class="tas" style={`view-transition-name:is-${sonraki.id}`}><Picture src={sonraki.data.dilim.gorsel} formats={['avif', 'webp']} fallbackFormat="webp" widths={[320, 560, 960]} sizes="(max-width:680px) 40vw, 30vw" alt="" loading="lazy" /></div>}
+    </a>
+  </main>
+  <Iletisim dil={dil} />
+</Sayfa>
