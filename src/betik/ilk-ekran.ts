@@ -178,15 +178,36 @@ gl_FragColor=mix(vec4(c.rgb,c.a),vec4(.027,.071,.122,1.)*c.a,o.z)*smoothstep(1.,
 // Parçaların geldiği yer: x, y (tuvalin yarısı 1), bakış açısı
 const UZAKTAN = [[-0.42, 0.42, -0.9], [0.5, 0.06, 0.8], [-0.16, -0.5, -0.7]];
 
+// Kurulum tek seferde yapılırsa açılıştaki yazılar donar. İş, karelerin arasına birkaç milisaniyelik parçalarla dağılır.
+const kareArasi = () => new Promise<void>((r) => { requestAnimationFrame(() => { setTimeout(r); }); });
+/** Görseli sayfayı bekletmeden çözer. Tarayıcı yapamazsa görselin kendisi kullanılır. */
+const coz = async () => {
+  try {
+    return await createImageBitmap(await (await fetch(img.currentSrc)).blob(), { premultiplyAlpha: 'premultiply' });
+  } catch { return img; }
+};
+
 async function kur() {
   // Başka sayfadan gelinirken geçiş bitene kadar sabit görsel durur; kaya kurulumu geçişi takmasın
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   await (window as unknown as { gecis?: Promise<void> }).gecis?.catch(() => {});
   const harita = new Image(); harita.src = kutu.dataset.derinlik!;
   await Promise.all([img.decode(), harita.decode()]);
+  const resim = await coz();
+  await kareArasi();
   const tuval = document.createElement('canvas');
   const gl = tuval.getContext('webgl', { antialias: true, premultipliedAlpha: true, powerPreference: 'low-power' });
   if (!gl) return;
+  // Derleme arka planda sürer; sonucu yalnızca bitince sorulur, erken sormak sayfayı bekletir
+  const kosut = gl.getExtension('KHR_parallel_shader_compile');
+  const prog = gl.createProgram()!;
+  for (const [tur, kod] of [[gl.VERTEX_SHADER, TEPE], [gl.FRAGMENT_SHADER, PARCA]] as const) {
+    const o = gl.createShader(tur)!;
+    gl.shaderSource(o, kod); gl.compileShader(o); gl.attachShader(prog, o);
+  }
+  gl.bindAttribLocation(prog, 0, 'k'); gl.bindAttribLocation(prog, 1, 'n');
+  gl.linkProgram(prog);
+  await kareArasi();
 
   const ara = document.createElement('canvas');
   ara.width = GX; ara.height = GY;
@@ -194,48 +215,43 @@ async function kur() {
   ac.drawImage(harita, 0, 0, GX, GY);
   const ham = ac.getImageData(0, 0, GX, GY).data;
   const z = new Float32Array(GX * GY);
-  for (let y = 0; y < GY; y++) for (let x = 0; x < GX; x++) {
+  for (let y = 0; y < GY; y++) { if (y % 20 === 19) await kareArasi(); for (let x = 0; x < GX; x++) {
     let t = 0, m = 0;
     for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) {
       const X = Math.min(GX - 1, Math.max(0, x + i)), Y = Math.min(GY - 1, Math.max(0, y + j)), k = i || j ? 1 : 2;
       t += ham[(Y * GX + X) * 4] * k; m += k;
     }
     z[y * GX + x] = t / m / 2.2 - 16;
-  }
+  } }
   const kose = new Float32Array(GX * GY * 6), al = (x: number, y: number) => z[Math.min(GY - 1, Math.max(0, y)) * GX + Math.min(GX - 1, Math.max(0, x))];
-  for (let y = 0; y < GY; y++) for (let x = 0; x < GX; x++) {
+  for (let y = 0; y < GY; y++) { if (y % 40 === 0) await kareArasi(); for (let x = 0; x < GX; x++) {
     const p = (y * GX + x) * 6, Z = al(x, y), d = (UZAK - Z) / UZAK; // durağan hâlde kamera görselin aynısını görür
     kose[p] = ((x + 0.5) * 2 - 200) * d; kose[p + 1] = (160 - (y + 0.5) * 2) * d; kose[p + 2] = Z;
     const nx = (al(x - 1, y) - al(x + 1, y)) / 4, ny = (al(x, y + 1) - al(x, y - 1)) / 4, u = Math.hypot(nx, ny, 1);
     kose[p + 3] = nx / u; kose[p + 4] = ny / u; kose[p + 5] = 1 / u;
-  }
+  } }
+  await kareArasi();
   const sira = new Uint16Array((GX - 1) * (GY - 1) * 6);
   for (let y = 0, s = 0; y < GY - 1; y++) for (let x = 0; x < GX - 1; x++) {
     const i = y * GX + x;
-    sira.set([i, i + GX, i + 1, i + 1, i + GX, i + GX + 1], s); s += 6;
+    sira[s++] = i; sira[s++] = i + GX; sira[s++] = i + 1; sira[s++] = i + 1; sira[s++] = i + GX; sira[s++] = i + GX + 1;
   }
 
-  const prog = gl.createProgram()!;
-  for (const [tur, kod] of [[gl.VERTEX_SHADER, TEPE], [gl.FRAGMENT_SHADER, PARCA]] as const) {
-    const o = gl.createShader(tur)!;
-    gl.shaderSource(o, kod); gl.compileShader(o); gl.attachShader(prog, o);
-  }
-  gl.linkProgram(prog);
+  do await kareArasi(); while (kosut && !gl.isContextLost() && !gl.getProgramParameter(prog, kosut.COMPLETION_STATUS_KHR));
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
   gl.useProgram(prog);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, kose, gl.STATIC_DRAW);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, sira, gl.STATIC_DRAW);
-  for (const [isim, yer] of [['k', 0], ['n', 12]] as const) {
-    const y = gl.getAttribLocation(prog, isim);
-    gl.enableVertexAttribArray(y); gl.vertexAttribPointer(y, 3, gl.FLOAT, false, 24, yer);
-  }
-  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-  for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-  gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  for (const y of [0, 1]) { gl.enableVertexAttribArray(y); gl.vertexAttribPointer(y, 3, gl.FLOAT, false, 24, y * 12); }
   const yer = (i: string) => gl.getUniformLocation(prog, i), uA = yer('a'), uD = yer('d'), uO = yer('o'), uH = yer('h');
   gl.uniform1f(yer('s'), 1 / (1 + 2 * PAY));
+  await kareArasi();
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, resim);
+  if (resim !== img) (resim as ImageBitmap).close();
+  for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
   let en = 0, son = 0;
   boyutla = (o) => {
@@ -267,8 +283,11 @@ async function kur() {
     }
   };
 
+  // İlk çizim ekrana konmadan yapılır: ekran kartının hazırlığı biter, taş sonra girer
   boyutla(oran);
   tuval.className = 'kaya-tuval';
+  cizKaya(); gl.flush();
+  await kareArasi(); await kareArasi();
   if ('acilis' in document.documentElement.dataset && hareketli() && scrollY < 60) acilis = 0;
   cizKaya();
   img.closest('picture')!.after(tuval);

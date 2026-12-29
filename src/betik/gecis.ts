@@ -1,5 +1,5 @@
 // Kaydırınca gelenler. Yalnızca ekranın altında bekleyen öğeler gizlenir; görünen hiçbir şey sonradan kaybolmaz.
-// Türler: baslik (satır satır maskeden), yazi (bulanıktan nete), perde (görsel açılır), yukari (yükselir), sira (çocuklar sırayla),
+// Türler: baslik (satır satır maskeden), yazi (kayarak belirir), perde (görsel açılır), yukari (yükselir), sira (çocuklar sırayla),
 // soldan / sagdan (iki yan ortada buluşur), cizgi (uzar). Görünüşleri stil/gecis.css içindedir.
 import { hareketli } from './hareket';
 
@@ -37,8 +37,9 @@ const dipGozu = new IntersectionObserver((g) => g.forEach((e) => {
   requestAnimationFrame(() => e.target.previousElementSibling!.classList.remove('bekle'));
 }));
 
-for (const o of ogeler) {
-  if (o.getBoundingClientRect().top < innerHeight * 0.92 && o.getBoundingClientRect().bottom > 0) continue;
+// Önce hepsi ölçülür, sonra değiştirilir: sırayla yapılırsa sayfa her öğede yeniden yerleşir
+const bekleyen = ogeler.filter((o) => { const k = o.getBoundingClientRect(); return k.top >= innerHeight * 0.92 || k.bottom <= 0; });
+for (const o of bekleyen) {
   if (o.dataset.gel === 'baslik' && hareketli()) satirla(o);
   if (o.dataset.gel === 'sira') [...o.children].forEach((c, i) => (c as HTMLElement).style.setProperty('--i', String(i)));
   o.classList.add('bekle');
@@ -63,7 +64,7 @@ addEventListener('resize', () => {
   onceki = simdi;
   kaydet();
 }, { passive: true });
-kaydet();
+setTimeout(kaydet, 2500);
 addEventListener('scroll', () => { yerler = []; clearTimeout(bekle); bekle = window.setTimeout(kaydet, 150); }, { passive: true });
 let bekle = 0;
 

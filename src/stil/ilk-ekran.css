@@ -66,9 +66,11 @@ html[data-hareket=az] .ilk-hareket{display:inline-flex;position:absolute;z-index
 html[data-hareket=acik][data-acilis]{
  & .tablo .tavan{animation:belir .7s .3s both}
  & .harf{animation:yuksel .95s calc(.12s + var(--i)*.05s) var(--cikis) backwards}
- & .tanit .uc{animation:otur .55s 1.5s var(--cikis) backwards}
- & .is{animation:sokul .8s .45s var(--cikis) backwards}
- & :is(.soz,.kim){animation:sokul .8s .55s var(--cikis) backwards}
+ /* Katmanı baştan ayrı: yoksa yerine oturunca ad yeniden çizilir ve ekran bir an donar */
+ & .tanit .uc{will-change:transform;animation:otur .55s 1.5s var(--cikis) backwards}
+ /* Tanıtım yalnızca belirir: aynı anda kayınca ekran kartını bekletiyordu */
+ & .is{animation:belir .7s .4s ease backwards}
+ & :is(.soz,.kim){animation:belir .7s .52s ease backwards}
  & .isl li::before{transform-origin:0 0;animation:uza .9s calc(.5s + var(--s)*.1s) var(--cikis) backwards}
  & .isl li a{animation:sokul .7s calc(.6s + var(--s)*.1s) var(--cikis) backwards}
 }

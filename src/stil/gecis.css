@@ -1,10 +1,11 @@
 /* Kaydırma geçişleri (betik/gecis.ts). .bekle sınıfını betik koyar: betik yoksa her şey yerindedir. */
 @keyframes yuksel{from{transform:translateY(118%)}}
-@keyframes sokul{from{opacity:0;transform:translateY(16px);filter:blur(8px)}}
+/* Gelen yazılarda bulanıklık yok: her biri ilk karede ekran kartını bekletiyor, açılış ve ilk kaydırma takılıyordu. */
+@keyframes sokul{from{opacity:0;transform:translateY(16px)}}
 @keyframes belir{from{opacity:0}}
 [data-gel]{--sure:.75s}
-[data-gel=yazi]{transition:opacity var(--sure) ease,transform var(--sure) var(--cikis),filter var(--sure) ease}
-[data-gel=sira]>*{transition:opacity .6s ease calc(var(--i,0)*90ms),transform .75s var(--cikis) calc(var(--i,0)*90ms),filter .6s ease calc(var(--i,0)*90ms)}
+[data-gel=yazi]{transition:opacity var(--sure) ease,transform var(--sure) var(--cikis)}
+[data-gel=sira]>*{transition:opacity .6s ease calc(var(--i,0)*90ms),transform .75s var(--cikis) calc(var(--i,0)*90ms)}
 .maske{display:inline-block;overflow:clip;overflow-clip-margin:0;padding:.16em .05em .3em;margin:-.16em -.05em -.3em;vertical-align:top}
 .maske>span{display:inline-block;transition:transform .9s var(--cikis) calc(var(--i,0)*90ms)}
 /* Perde: çerçeve yukarıdan iner, içindeki görsel aynı hızla ters yöne gider; görsel yerinde durup açılır gibi olur.
@@ -20,8 +21,8 @@
 [data-gel=cizgi]{transform-origin:50% 0;transition:transform 1.1s var(--gecis)}
 
 html[data-hareket=acik]{
- & .bekle[data-gel=yazi]{opacity:0;transform:translateY(22px);filter:blur(6px)}
- & .bekle[data-gel=sira]>*{opacity:0;transform:translateY(22px);filter:blur(5px)}
+ & .bekle[data-gel=yazi]{opacity:0;transform:translateY(22px)}
+ & .bekle[data-gel=sira]>*{opacity:0;transform:translateY(22px)}
  & .bekle[data-gel=baslik] .maske>span{transform:translateY(135%)}
  /* Açılmamış görsel yukarıda görünmeden bekler; oradaki bağlantıların tıklamasını yutmaz */
  & .bekle[data-gel=perde]>.ort{transform:translateY(-101%);pointer-events:none}
