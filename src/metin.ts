@@ -11,7 +11,7 @@ const tr = {
   obur: { kisa: 'EN', uzun: 'English', dil: 'en' as Dil },
   baslik: 'Arda Çankaya, iş analizi ve dijital ürünler',
   aciklama:
-    'Yönetim Bilişim Sistemleri öğrencisi Arda Çankaya’nın projeleri: TEPSY, CHALKO ve RIMVO. Bankacılıkta süreç geliştirme ve dijital ürünlerle ilgileniyor.',
+    'Yönetim Bilişim Sistemleri öğrencisi Arda Çankaya’nın projeleri: TEPSY, CHALKO ve RIMVO. İş analizi, süreç geliştirme ve dijital ürünlerle ilgileniyor.',
   ilk: { is: 'İş analizi ve dijital ürünler', soz: 'Bir işin nerede aksadığını bulur, daha iyi yürüyen hâlini tasarlarım.', bolum: ['Yönetim Bilişim Sistemleri', 'YBS'], kim: (sehir: string) => ` öğrencisi, ${sehir}`, ozgecmis: 'Özgeçmiş' },
   seciliIsler: 'Seçili işler',
   hareket: { ac: 'Hareketi aç', azalt: 'Hareketi azalt' },
@@ -63,7 +63,7 @@ const tr = {
   hakkimda: {
     baslik: 'Hakkımda',
     paragraflar: [
-      'İzmir Bakırçay Üniversitesi’nde Yönetim Bilişim Sistemleri okuyorum. Bankacılıkta süreç geliştirme ve dijital ürün alanında çalışmak istiyorum.',
+      'İzmir Bakırçay Üniversitesi’nde Yönetim Bilişim Sistemleri okuyorum. İş analizi, süreç geliştirme ve dijital ürün alanında çalışmak istiyorum.',
       'Projelerimde ihtiyaçları ve işin nasıl yürüyeceğini ben belirliyorum, yapay zekâ destekli kodlama araçlarıyla geliştirip sonucu değerlendiriyorum. Sorunları genelde gerçekten deneyip test ettikten sonra görüyorum.',
     ],
     portre: 'Arda Çankaya kürsüde, dizüstü bilgisayarının başında eliyle yanını gösteriyor.',
@@ -161,7 +161,7 @@ const en: Metin = {
   obur: { kisa: 'TR', uzun: 'Türkçe', dil: 'tr' },
   baslik: 'Arda Çankaya, business analysis and digital products',
   aciklama:
-    'Projects by Arda Çankaya, a Management Information Systems student interested in process improvement and digital products in banking: TEPSY, CHALKO and RIMVO.',
+    'Projects by Arda Çankaya, a Management Information Systems student interested in business analysis, process improvement and digital products: TEPSY, CHALKO and RIMVO.',
   ilk: { is: 'Business analysis and digital products', soz: 'I find where work gets stuck and design a better way through it.', bolum: ['Management Information Systems', 'MIS'], kim: (sehir: string) => ` student, ${sehir}`, ozgecmis: 'CV' },
   seciliIsler: 'Selected work',
   hareket: { ac: 'Turn motion on', azalt: 'Reduce motion' },
@@ -213,7 +213,7 @@ const en: Metin = {
   hakkimda: {
     baslik: 'About',
     paragraflar: [
-      'I study Management Information Systems at İzmir Bakırçay University. I want to work on process improvement and digital products in banking.',
+      'I study Management Information Systems at İzmir Bakırçay University. I want to work in business analysis, process improvement and digital products.',
       'In my projects I define the needs and how things should work, build with AI coding tools and review the results. I usually see the problems once I have really tried and tested the product.',
     ],
     portre: 'Arda Çankaya at a lectern, behind a laptop, pointing to the side.',
