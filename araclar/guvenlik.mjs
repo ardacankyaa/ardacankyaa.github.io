@@ -6,7 +6,9 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 
 const dist = path.resolve(process.argv[2] ?? path.join(import.meta.dirname, '..', 'dist'));
-const sayfalar = fs.readdirSync(dist, { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => path.join(dist, f));
+/** Search Console doğrulama dosyası sayfa değildir, tek satırı değişirse Google onu tanımaz. İçeriği tam beklenen satır değilse sayfa sayılır. */
+const dogrulama = (f) => /^google[0-9a-f]+\.html$/.test(f) && fs.readFileSync(path.join(dist, f), 'utf8').trim() === `google-site-verification: ${f}`;
+const sayfalar = fs.readdirSync(dist, { recursive: true }).filter((f) => f.endsWith('.html') && !dogrulama(f)).map((f) => path.join(dist, f));
 let yerel = false;
 for (const f of sayfalar) {
   const html = fs.readFileSync(f, 'utf8').replace(/<meta http-equiv="content-security-policy"[^>]*>/i, '');
